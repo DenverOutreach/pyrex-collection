@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#15565d">
   <title>Pyrex Collection</title>
   <link rel="preconnect" href="https://pyrex.cmog.org">
-  <link rel="stylesheet" href="atomic-theme-v2.css?v=11">
+  <link rel="stylesheet" href="atomic-theme-v2.css?v=12">
 </head>
 <body>
   <header class="topbar">
@@ -30,7 +30,7 @@
       <div class="stat"><span class="stat-number" id="stat-wishlist">0</span><span>on the wish list</span></div>
     </section>
     <section class="catalog-section">
-      <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
+      <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2><p class="image-tap-hint">Tap any image to see it larger.</p></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
       <div class="controls">
         <label class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
         <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option><option value="missing-lids">Missing lids</option></select>
@@ -43,6 +43,11 @@
     </section>
     <footer><span>A handy little Pyrex tracker.</span><span>Your collection data stays in this browser unless you export it.</span></footer>
   </main>
+  <dialog id="image-viewer-dialog" class="image-viewer-dialog" aria-label="Enlarged collection image">
+    <div class="image-viewer-toolbar"><span>Image detail</span><button type="button" id="image-viewer-close" class="image-viewer-close" aria-label="Close enlarged image">Close</button></div>
+    <div class="image-viewer-stage"><img id="image-viewer-image" alt=""></div>
+    <p id="image-viewer-caption" class="image-viewer-caption"></p>
+  </dialog>
   <dialog id="pattern-details-dialog" class="pattern-details-dialog"><div id="pattern-details-content"></div></dialog>
   <dialog id="piece-dialog" class="piece-dialog"><form id="piece-form" method="dialog">
     <div class="dialog-head"><div><p class="eyebrow">Your collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
@@ -64,7 +69,7 @@
   <script src="catalog.js"></script>
   <script src="catalog-details.js?v=11"></script>
   <script src="catalog-galleries.js?v=1"></script>
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
 
