@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>Pyrex Collection</title>
+  <link rel="preconnect" href="https://pyrex.cmog.org">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Pyrex Collection home"><span class="brand-mark">P</span><span>Pyrex <b>Collection</b></span></a>
+    <div class="top-actions"><button class="quiet-button" id="export-button">Export backup</button><label class="quiet-button import-button">Import backup<input id="import-file" type="file" accept="application/json,.json" hidden></label></div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">A personal collection journal</p><h1>Every piece has<br><em>a story.</em></h1><p class="hero-subtitle">Keep track of the patterns you love, the pieces you own, and the lids still missing.</p></div>
+      <div class="hero-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="pyrex-dish dish-back"></span><span class="pyrex-dish dish-front"><i></i></span><span class="sparkle">?</span></div>
+    </section>
+    <section class="stats" aria-label="Collection summary">
+      <div class="stat"><span class="stat-number" id="stat-patterns">0</span><span>patterns collected</span></div>
+      <div class="stat"><span class="stat-number" id="stat-pieces">0</span><span>pieces tracked</span></div>
+      <div class="stat"><span class="stat-number" id="stat-lids">0</span><span>pieces with lids</span></div>
+      <div class="stat"><span class="stat-number" id="stat-wishlist">0</span><span>on the wish list</span></div>
+    </section>
+    <section class="catalog-section">
+      <div class="section-heading"><div><p class="eyebrow">The pattern library</p><h2>Find your Pyrex</h2></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Explore Corning Museum catalog <span>?</span></a></div>
+      <div class="controls">
+        <label class="search-box"><span aria-hidden="true">?</span><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
+        <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option><option value="missing-lids">Missing lids</option></select>
+        <select id="sort-select" aria-label="Sort patterns"><option value="name">Name A-Z</option><option value="year">Year introduced</option><option value="owned">Collection first</option></select>
+      </div>
+      <div class="filter-row"><div id="tag-filters" class="tag-filters"></div><span class="results-count" id="results-count"></span></div>
+      <div id="pattern-grid" class="pattern-grid" aria-live="polite"></div>
+      <div id="empty-state" class="empty-state" hidden><span>?</span><h3>No patterns found</h3><p>Try another search, or clear the filters.</p><button class="text-button" id="clear-filters">Clear filters</button></div>
+      <p class="catalog-credit">Pattern information and reference images are credited to <a href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">The Corning Museum of Glass Pyrex Pattern Library</a>. Images load from the Museum's site.</p>
+    </section>
+    <footer><span>Made for a collection that keeps growing.</span><span>Your collection data stays in this browser unless you export it.</span></footer>
+  </main>
+  <dialog id="piece-dialog" class="piece-dialog"><form id="piece-form" method="dialog">
+    <div class="dialog-head"><div><p class="eyebrow">My collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
+    <p id="dialog-pattern" class="dialog-pattern"></p><input type="hidden" id="piece-pattern-id"><input type="hidden" id="piece-id">
+    <div class="form-grid">
+      <label class="wide">Piece or set name<input id="piece-name" placeholder="e.g. Cinderella mixing bowl #443" required></label>
+      <label>Piece type<select id="piece-type"><option>Bowl</option><option>Casserole</option><option>Refrigerator dish</option><option>Mixing bowl set</option><option>Serving dish</option><option>Measuring cup</option><option>Storage dish</option><option>Other</option></select></label>
+      <label>Quantity<input id="piece-quantity" type="number" min="1" value="1"></label>
+      <fieldset class="wide lid-field"><legend>Lid details</legend><div class="lid-grid"><label>Did it originally include a lid?<select id="lid-original"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Does she have the lid?<select id="lid-owned"><option value="na">Not applicable</option><option value="yes">Yes</option><option value="no">No / missing</option><option value="unknown">Not sure</option></select></label></div></fieldset>
+      <label>Condition<select id="piece-condition"><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>Needs repair / display only</option></select></label>
+      <label>Date acquired<input id="piece-date" type="date"></label>
+      <label>Price paid<input id="piece-price" type="number" min="0" step="0.01" placeholder="$"></label>
+      <label class="wide">Notes<textarea id="piece-notes" rows="3" placeholder="Where it came from, condition details, matching pieces."></textarea></label>
+      <label class="wide photo-field">Photo of her piece<input id="piece-photo" type="file" accept="image/*"><span class="photo-help">Optional. Stored in this browser as part of the backup.</span><span id="photo-preview" class="photo-preview"></span></label>
+    </div>
+    <div class="dialog-actions"><button type="button" class="danger-button" id="delete-piece" hidden>Remove piece</button><span></span><button type="button" class="quiet-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button">Save piece</button></div>
+  </form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
