@@ -107,6 +107,8 @@
     const facts = (record.facts || '').split('\n').filter(Boolean);
     const paragraphs = (record.description || '').split('\n').filter(Boolean);
     const tags = [...new Set([...(record.tags || '').split(',').map(tag => tag.trim()), ...pattern.tags])].filter(Boolean);
+    const galleryIds = CATALOG_GALLERIES.patterns[pattern.id] || [];
+    const museumObjects = galleryIds.map(id => ({ id, image: CATALOG_GALLERIES.objects[id] })).filter(item => item.image);
     $('#pattern-details-content').innerHTML = `
       <div class="record-heading">
         <div><p class="eyebrow">Pattern record</p><h2>${escapeHtml(pattern.name)}</h2><p class="record-date">${escapeHtml(years)}${record.dateIntroduced ? ` · Introduced ${escapeHtml(record.dateIntroduced)}` : ''}</p></div>
@@ -120,6 +122,16 @@
           <button type="button" class="primary-button" data-add-from-detail="${escapeHtml(pattern.id)}">Add a piece to the collection</button>
         </div>
       </div>
+      <section class="record-section object-gallery-section">
+        <div class="gallery-section-head"><div><p class="eyebrow">Corning Museum of Glass</p><h3>Collection pieces</h3></div><span class="gallery-count">${museumObjects.length} ${museumObjects.length === 1 ? 'piece' : 'pieces'}</span></div>
+        ${museumObjects.length ? `<div class="object-gallery-grid">${museumObjects.map(item => `
+          <a class="object-gallery-card" href="https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}" target="_blank" rel="noopener" aria-label="Open Corning Museum object ${escapeHtml(item.id)}">
+            <img src="https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${escapeHtml(item.image)}" alt="${escapeHtml(pattern.name)} collection piece" loading="lazy">
+            <span class="object-gallery-label">Museum object #${escapeHtml(item.id)}</span>
+            <span class="gallery-card-link">View object record ↗</span>
+          </a>`).join('')}</div>` : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
+        <p class="gallery-credit">Images and object records from the <a href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Corning Museum of Glass Pyrex Pattern Library</a>.</p>
+      </section>
       ${related.length ? `<section class="record-section"><h3>Other colors and variations</h3><div class="variation-list">${related.map(item => `<button type="button" data-related-pattern="${escapeHtml(item.id)}"><img src="${escapeHtml((item.images || [item.image])[0])}" alt="" loading="lazy"><span>${escapeHtml(item.name)}</span></button>`).join('')}</div></section>` : ''}
       ${facts.length ? `<section class="record-section"><h3>Interesting facts</h3><ul class="record-facts">${facts.map(fact => `<li>${escapeHtml(fact)}</li>`).join('')}</ul></section>` : ''}
       ${paragraphs.length ? `<section class="record-section"><h3>About this pattern</h3><div class="record-copy">${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div></section>` : ''}
