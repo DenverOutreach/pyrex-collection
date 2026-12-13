@@ -303,3 +303,14 @@ footer{border-top:2px solid var(--ink);color:#657477}
 .search-box>span{display:none}.search-icon{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}.empty-state>span{display:none}
 @media(max-width:850px){.atomic-hero{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr);gap:18px;padding:32px}.hero-pyrex{font-size:clamp(66px,9vw,90px)}.hero-collection{font-size:clamp(32px,4vw,42px)}}
 @media(max-width:650px){.atomic-hero{margin:10px 10px 0;padding:30px 22px 22px;grid-template-columns:1fr;gap:8px;min-height:0}.atomic-hero .hero-copy{max-width:100%}.atomic-hero h1{align-items:flex-start}.hero-your{font-size:24px}.hero-pyrex{font-size:76px}.hero-collection{font-size:42px}.atomic-hero .hero-subtitle{font-size:15px;margin-top:14px}.atomic-hero-art{width:min(100%,350px);margin:-4px auto 0}.atomic-hero-art svg{max-height:250px}}
+
+/* Hand-drawn dish illustration and balanced owner title */
+.atomic-hero .hero-owner{font-size:clamp(25px,3vw,38px);font-weight:700;letter-spacing:.13em;color:var(--atomic-teal);line-height:1.05;margin:0 0 8px}
+.atomic-hero .hero-pyrex{font-size:clamp(68px,8.3vw,108px);letter-spacing:-.075em;line-height:.93}
+.atomic-hero .hero-collection{font-size:clamp(34px,4.05vw,53px);letter-spacing:.015em;line-height:1.04;margin-top:7px}
+.atomic-hero-art{width:min(100%,470px);aspect-ratio:1.28;overflow:visible}
+.atomic-hero-art:before{display:none}
+.atomic-hero-art .retro-dish-art{display:block;width:100%;height:100%;object-fit:contain;position:relative;filter:drop-shadow(0 8px 6px rgba(42,52,48,.13))}
+.atomic-hero .hero-subtitle{padding-left:13px;border-left:4px solid var(--atomic-gold);margin-top:17px}
+@media(max-width:850px){.atomic-hero .hero-owner{font-size:29px}.atomic-hero .hero-pyrex{font-size:clamp(66px,9vw,90px)}.atomic-hero .hero-collection{font-size:clamp(32px,4vw,42px)}}
+@media(max-width:650px){.atomic-hero .hero-owner{font-size:25px;margin-bottom:7px}.atomic-hero .hero-pyrex{font-size:76px}.atomic-hero .hero-collection{font-size:42px}.atomic-hero-art{width:min(100%,350px);aspect-ratio:1.35;margin:0 auto}.atomic-hero-art .retro-dish-art{max-height:260px}}
