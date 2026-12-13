@@ -323,3 +323,20 @@ footer{border-top:2px solid var(--ink);color:#657477}
 .record-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(250px,.95fr);gap:28px;align-items:center;padding:22px 0 8px}.record-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.record-images figure{margin:0;aspect-ratio:4/3;background:#fff9e8;border:1px solid rgba(35,50,46,.2);padding:10px;display:grid;place-items:center}.record-images img{width:100%;height:100%;object-fit:contain}.record-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.record-meta span{padding:11px 12px;background:#fff9e8;border-left:3px solid var(--atomic-gold);font-size:12px}.record-meta b{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:9px;margin-bottom:4px;color:#51666c}.museum-record-link{margin:16px 0;padding:14px;background:rgba(255,255,255,.6);border:1px solid rgba(35,50,46,.18);font-size:12px;line-height:1.6}.museum-record-link p{margin:0 0 7px}.museum-record-link a{font-weight:700;color:var(--atomic-teal);text-underline-offset:3px}
 .record-section{padding:20px 0 2px;border-top:1px dashed rgba(35,50,46,.3);margin-top:18px}.record-section h3{font:700 15px 'Josefin Sans','DM Sans',sans-serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px;color:var(--atomic-teal)}.record-facts{margin:0;padding-left:22px;display:grid;gap:9px;line-height:1.6;font-size:13px}.record-facts li::marker{color:var(--atomic-coral)}.record-copy{max-width:780px;font:14px/1.75 'DM Sans',sans-serif;color:#455a5f}.record-copy p{margin:0 0 13px}.record-tags>div{display:flex;flex-wrap:wrap;gap:7px}.record-tags span{font-size:10px;background:#dce9df;border:1px solid rgba(35,50,46,.14);border-radius:999px;padding:6px 10px;text-transform:lowercase}.variation-list{display:flex;flex-wrap:wrap;gap:10px}.variation-list button{width:min(190px,calc(50% - 5px));display:flex;align-items:center;gap:9px;text-align:left;border:1px solid rgba(35,50,46,.2);background:#fff9e8;padding:7px;color:var(--atomic-ink);cursor:pointer;font:600 11px 'DM Sans',sans-serif}.variation-list img{width:48px;height:42px;object-fit:contain;background:#f3eddd}.variation-list button:hover{border-color:var(--atomic-coral);transform:translateY(-1px)}
 @media(max-width:700px){.record-layout{grid-template-columns:1fr;gap:15px}.record-images{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}.record-meta{grid-template-columns:1fr 1fr}.pattern-details-dialog{padding:18px}.record-heading h2{font-size:27px}}
+
+/* Museum object gallery */
+.object-gallery-section{margin-top:22px}
+.gallery-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.gallery-section-head .eyebrow{margin:0 0 3px}
+.gallery-section-head h3{margin:0}
+.gallery-count{font-size:12px;font-weight:700;line-height:1.2;letter-spacing:.04em;color:var(--ink,#233b39);background:var(--cream,#f6eddc);border:1px solid rgba(30,61,57,.18);border-radius:999px;padding:7px 10px;white-space:nowrap}
+.object-gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px}
+.object-gallery-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(53,70,61,.2);border-radius:12px;background:#fffaf1;color:inherit;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.object-gallery-card:hover,.object-gallery-card:focus-visible{transform:translateY(-2px);border-color:#ba6f48;box-shadow:0 5px 16px rgba(50,43,31,.13);outline:none}
+.object-gallery-card img{width:100%;aspect-ratio:1.15;object-fit:contain;padding:8px;background:#f7f0e3}
+.object-gallery-label{padding:9px 9px 3px;font-size:12px;font-weight:700}
+.gallery-card-link{padding:0 9px 9px;font-size:11px;color:#7b4934}
+.gallery-empty{padding:14px;border:1px dashed rgba(53,70,61,.26);border-radius:10px;color:#5a625c}
+.gallery-credit{margin:12px 0 0;font-size:11px;line-height:1.5;color:#6d716b}
+.gallery-credit a{color:#7b4934}
+@media(max-width:560px){.object-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.object-gallery-card img{aspect-ratio:1.05}}
