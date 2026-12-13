@@ -178,6 +178,7 @@ footer { border-top: 2px solid var(--ink); color: var(--muted); }
 @media (max-width: 900px) { .hero { margin-left: 15px; margin-right: 15px; } .hero:before { right: -4%; width: 440px; height: 440px; } .hero:after { right: 13%; width: 275px; height: 275px; } }
 @media (max-width: 650px) { .topbar { height: 64px; } .hero { min-height: 330px; margin: 12px 9px 0; padding: 44px 19px 32px; box-shadow: 4px 5px 0 var(--gold); } .hero:before { width: 290px; height: 290px; right: -65px; top: 10px; opacity: .58; } .hero:after { width: 205px; height: 205px; right: 6%; top: 55px; opacity: .48; } .hero h1 { font-size: 49px; } .hero-art { opacity: .78; } .stats { margin: 19px 15px 0; padding: 15px 6px; } .stat { font-size: 9px; } .stat-number { font-size: 25px; } .catalog-section { margin-top: 59px; } .section-heading h2 { font-size: 35px; } .pattern-grid { gap: 12px; } .pattern-card:hover { transform: translateY(-2px); } .card-image { height: 145px; } }
 @media (prefers-reduced-motion: reduce) { *,*:before,*:after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
-/* Reset the left anchor from the prior theme so the burst stays beside the dish. */
-.hero:before { left: auto; bottom: auto; }
+/* Keep the burst in the art area across cached and responsive base styles. */
+.hero:before { left: auto !important; right: 7% !important; top: 32px !important; bottom: auto !important; width: 340px !important; height: 340px !important; }
+@media (max-width: 650px) { .hero:before { left: auto !important; right: -55px !important; top: 42px !important; bottom: auto !important; width: 230px !important; height: 230px !important; opacity: .35 !important; } }
 
