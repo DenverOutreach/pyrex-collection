@@ -355,3 +355,7 @@ footer{border-top:2px solid var(--ink);color:#657477}
 #image-viewer-image{display:block;max-width:96vw;max-height:calc(100dvh - 126px);width:auto;height:auto;object-fit:contain}
 .image-viewer-caption{flex:none;margin:5px 0 0;padding:3px 4px 0;max-height:3em;overflow:auto;text-align:center;color:#f8f2e5;font-size:14px;line-height:1.4}
 @media(max-width:600px){.image-viewer-dialog{padding:6px 8px 10px}.image-viewer-toolbar{min-height:56px;font-size:16px}.image-viewer-close{min-width:72px;min-height:54px;font-size:17px}#image-viewer-image{max-width:98vw;max-height:calc(100dvh - 132px)}.image-viewer-caption{font-size:16px;max-height:4.4em}}
+
+/* Enlarge even small museum thumbnails to the available screen area */
+#image-viewer-image{width:96vw;height:calc(100dvh - 126px);max-width:96vw;max-height:calc(100dvh - 126px);object-fit:contain}
+@media(max-width:600px){#image-viewer-image{width:98vw;height:calc(100dvh - 132px);max-width:98vw;max-height:calc(100dvh - 132px)}}
