@@ -4,6 +4,7 @@
   const $ = selector => document.querySelector(selector);
   const grid = $('#pattern-grid');
   const dialog = $('#piece-dialog');
+  const detailsDialog = $('#pattern-details-dialog');
   let activeTag = '';
   let toastTimer;
   let pendingPhoto = '';
@@ -82,12 +83,52 @@
         <div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-tags">${tags}</div>
           ${pieces.length ? `<div class="piece-list">${pieces.map(piece => `<button class="piece-chip" data-edit="${escapeHtml(piece.id)}">${escapeHtml(piece.name)}${piece.lidOriginal === 'yes' && piece.lidOwned === 'no' ? ' � lid missing' : ''}</button>`).join('')}</div>` : ''}
         </div>
-        <div class="card-actions"><a href="${escapeHtml(pattern.source)}" target="_blank" rel="noopener">Corning details ?</a><button data-add="${escapeHtml(pattern.id)}">${pieces.length ? 'Add piece +' : 'Add to collection +'}</button></div>
+        <div class="card-actions"><button class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern details</button><button data-add="${escapeHtml(pattern.id)}">${pieces.length ? 'Add piece +' : 'Add to collection +'}</button></div>
       </article>`;
     }).join('');
+    grid.querySelectorAll('[data-details]').forEach(button => button.addEventListener('click', () => openPatternDetails(button.dataset.details)));
     grid.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => openDialog(button.dataset.add)));
     grid.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => editPiece(button.dataset.edit)));
     grid.querySelectorAll('[data-wish]').forEach(button => button.addEventListener('click', () => toggleWish(button.dataset.wish)));
+  }
+
+  function familyName(name) {
+    return name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function openPatternDetails(patternId) {
+    const pattern = CATALOG.find(item => item.id === patternId);
+    const record = CATALOG_DETAILS[patternId] || {};
+    if (!pattern) return;
+    const family = familyName(pattern.name).toLowerCase();
+    const related = CATALOG.filter(item => item.id !== patternId && familyName(item.name).toLowerCase() === family);
+    const images = [...new Set(pattern.images || [pattern.image])].filter(Boolean);
+    const years = record.manufacturedDates || pattern.years || 'Date not listed';
+    const facts = (record.facts || '').split('\n').filter(Boolean);
+    const paragraphs = (record.description || '').split('\n').filter(Boolean);
+    const tags = [...new Set([...(record.tags || '').split(',').map(tag => tag.trim()), ...pattern.tags])].filter(Boolean);
+    $('#pattern-details-content').innerHTML = `
+      <div class="record-heading">
+        <div><p class="eyebrow">Pattern record</p><h2>${escapeHtml(pattern.name)}</h2><p class="record-date">${escapeHtml(years)}${record.dateIntroduced ? ` · Introduced ${escapeHtml(record.dateIntroduced)}` : ''}</p></div>
+        <button type="button" class="icon-button" id="close-pattern-dialog" aria-label="Close pattern details">×</button>
+      </div>
+      <div class="record-layout">
+        <div class="record-images">${images.map((src,index) => `<figure><img src="${escapeHtml(src)}" alt="${escapeHtml(pattern.name)} reference view ${index+1}" loading="lazy"></figure>`).join('')}</div>
+        <div class="record-summary">
+          <div class="record-meta">${record.accession ? `<span><b>Accession</b>${escapeHtml(record.accession)}</span>` : ''}${record.dateIntroduced ? `<span><b>Date introduced</b>${escapeHtml(record.dateIntroduced)}</span>` : ''}<span><b>Manufactured</b>${escapeHtml(years)}</span></div>
+          <div class="museum-record-link"><p>The museum record may include individual collection pieces, additional photos, sizes, and related advertisements.</p><a href="${escapeHtml(record.source || pattern.source)}" target="_blank" rel="noopener">Open the full museum record ↗</a></div>
+          <button type="button" class="primary-button" data-add-from-detail="${escapeHtml(pattern.id)}">Add a piece to the collection</button>
+        </div>
+      </div>
+      ${related.length ? `<section class="record-section"><h3>Other colors and variations</h3><div class="variation-list">${related.map(item => `<button type="button" data-related-pattern="${escapeHtml(item.id)}"><img src="${escapeHtml((item.images || [item.image])[0])}" alt="" loading="lazy"><span>${escapeHtml(item.name)}</span></button>`).join('')}</div></section>` : ''}
+      ${facts.length ? `<section class="record-section"><h3>Interesting facts</h3><ul class="record-facts">${facts.map(fact => `<li>${escapeHtml(fact)}</li>`).join('')}</ul></section>` : ''}
+      ${paragraphs.length ? `<section class="record-section"><h3>About this pattern</h3><div class="record-copy">${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div></section>` : ''}
+      <section class="record-section record-tags"><h3>Tags</h3><div>${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div></section>
+    `;
+    $('#close-pattern-dialog').addEventListener('click', () => detailsDialog.close());
+    $('#pattern-details-content').querySelector('[data-add-from-detail]').addEventListener('click', event => { const id=event.currentTarget.dataset.addFromDetail; detailsDialog.close(); openDialog(id); });
+    $('#pattern-details-content').querySelectorAll('[data-related-pattern]').forEach(button => button.addEventListener('click', () => openPatternDetails(button.dataset.relatedPattern)));
+    detailsDialog.showModal();
   }
 
   function toggleWish(id) {
