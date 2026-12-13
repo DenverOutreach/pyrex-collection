@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#15565d">
   <title>Pyrex Collection</title>
   <link rel="preconnect" href="https://pyrex.cmog.org">
-  <link rel="stylesheet" href="atomic-theme-v2.css?v=9">
+  <link rel="stylesheet" href="atomic-theme-v2.css?v=10">
 </head>
 <body>
   <header class="topbar">
@@ -43,6 +43,7 @@
     </section>
     <footer><span>A handy little Pyrex tracker.</span><span>Your collection data stays in this browser unless you export it.</span></footer>
   </main>
+  <dialog id="pattern-details-dialog" class="pattern-details-dialog"><div id="pattern-details-content"></div></dialog>
   <dialog id="piece-dialog" class="piece-dialog"><form id="piece-form" method="dialog">
     <div class="dialog-head"><div><p class="eyebrow">Your collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
     <p id="dialog-pattern" class="dialog-pattern"></p><input type="hidden" id="piece-pattern-id"><input type="hidden" id="piece-id">
@@ -61,6 +62,7 @@
   </form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="catalog.js"></script>
+  <script src="catalog-details.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
