@@ -28,13 +28,10 @@
   function openImageViewer(image) {
     lastZoomTrigger = image;
     viewerFallbackSrc = image.currentSrc || image.src;
-    const largerSrc = viewerFallbackSrc.replace('/styles/medium/', '/styles/large/');
+    const largerSrc = viewerFallbackSrc;
     viewerImage.hidden = false;
     viewerImage.alt = image.alt || 'Enlarged Pyrex collection image';
-    viewerImage.onerror = () => {
-      if (viewerImage.src !== viewerFallbackSrc) viewerImage.src = viewerFallbackSrc;
-      else viewerImage.hidden = true;
-    };
+    viewerImage.onerror = () => { viewerImage.hidden = true; };
     viewerImage.onload = () => { viewerImage.hidden = false; };
     viewerImage.src = largerSrc;
     viewerCaption.textContent = image.alt || 'Collection image';
