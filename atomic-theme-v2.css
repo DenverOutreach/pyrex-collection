@@ -340,3 +340,18 @@ footer{border-top:2px solid var(--ink);color:#657477}
 .gallery-credit{margin:12px 0 0;font-size:11px;line-height:1.5;color:#6d716b}
 .gallery-credit a{color:#7b4934}
 @media(max-width:560px){.object-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.object-gallery-card img{aspect-ratio:1.05}}
+
+/* Full-screen image enlargement for touch and keyboard users */
+.image-tap-hint{margin:7px 0 0;color:#425958;font-size:14px;line-height:1.4}
+#pattern-grid .card-image img,#pattern-details-content .record-images img,#pattern-details-content .object-gallery-card img,#pattern-details-content .variation-list img,#photo-preview img{cursor:zoom-in}
+#pattern-grid .card-image img:focus-visible,#pattern-details-content .record-images img:focus-visible,#pattern-details-content .object-gallery-card img:focus-visible,#pattern-details-content .variation-list img:focus-visible,#photo-preview img:focus-visible{outline:4px solid var(--atomic-coral);outline-offset:3px}
+.image-viewer-dialog{box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;padding:10px 14px 12px;border:0;border-radius:0;background:rgba(17,26,27,.97);color:#fff;overflow:hidden;display:none;flex-direction:column}
+.image-viewer-dialog[open]{display:flex}
+.image-viewer-dialog::backdrop{background:rgba(10,17,19,.94)}
+.image-viewer-toolbar{flex:none;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;font-weight:700;letter-spacing:.04em}
+.image-viewer-close{min-width:60px;min-height:48px;padding:8px 15px;border:2px solid #fff;border-radius:10px;background:#f4e8c9;color:#1e3637;font:700 16px/1 'DM Sans',sans-serif;cursor:pointer}
+.image-viewer-close:focus-visible{outline:4px solid #f2c85b;outline-offset:3px}
+.image-viewer-stage{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}
+#image-viewer-image{display:block;max-width:96vw;max-height:calc(100dvh - 126px);width:auto;height:auto;object-fit:contain}
+.image-viewer-caption{flex:none;margin:5px 0 0;padding:3px 4px 0;max-height:3em;overflow:auto;text-align:center;color:#f8f2e5;font-size:14px;line-height:1.4}
+@media(max-width:600px){.image-viewer-dialog{padding:6px 8px 10px}.image-viewer-toolbar{min-height:56px;font-size:16px}.image-viewer-close{min-width:72px;min-height:54px;font-size:17px}#image-viewer-image{max-width:98vw;max-height:calc(100dvh - 132px)}.image-viewer-caption{font-size:16px;max-height:4.4em}}
