@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#15565d">
   <title>Pyrex Collection</title>
   <link rel="preconnect" href="https://pyrex.cmog.org">
-  <link rel="stylesheet" href="atomic-theme-v2.css?v=7">
+  <link rel="stylesheet" href="atomic-theme-v2.css?v=8">
 </head>
 <body>
   <header class="topbar">
@@ -14,9 +14,27 @@
     <div class="top-actions"><button class="quiet-button" id="export-button">Export backup</button><label class="quiet-button import-button">Import backup<input id="import-file" type="file" accept="application/json,.json" hidden></label></div>
   </header>
   <main id="top">
-    <section class="hero">
-      <div class="hero-copy"><p class="eyebrow">Her Pyrex collection</p><h1>Her Pyrex<br><em>collection.</em></h1><p class="hero-subtitle">Patterns, pieces, lids, and the wish-list finds she’s still looking for.</p></div>
-      <div class="hero-art" aria-hidden="true"><span class="flower flower-one">✿</span><span class="flower flower-two">✿</span><span class="bowl bowl-blue"></span><span class="bowl bowl-yellow"></span><span class="bowl bowl-red"></span><span class="bowl bowl-green"></span></div>
+    <section class="hero atomic-hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">A little space for the pieces you love</p>
+        <h1 id="hero-title"><span class="hero-your">YOUR</span><span class="hero-pyrex">PYREX</span><span class="hero-collection">COLLECTION</span></h1>
+        <p class="hero-subtitle">As long as it has it's original lid...</p>
+      </div>
+      <div class="atomic-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 440 330" role="presentation">
+          <circle class="atomic-sun" cx="220" cy="165" r="142"></circle>
+          <g class="atomic-orbits" fill="none">
+            <ellipse cx="220" cy="165" rx="171" ry="61" transform="rotate(-34 220 165)"></ellipse>
+            <ellipse cx="220" cy="165" rx="171" ry="61" transform="rotate(34 220 165)"></ellipse>
+            <ellipse cx="220" cy="165" rx="147" ry="58"></ellipse>
+          </g>
+          <circle class="atomic-core" cx="220" cy="165" r="48"></circle>
+          <circle class="atomic-center" cx="220" cy="165" r="17"></circle>
+          <circle class="atomic-dot dot-one" cx="72" cy="93" r="12"></circle>
+          <circle class="atomic-dot dot-two" cx="365" cy="232" r="12"></circle>
+          <circle class="atomic-dot dot-three" cx="222" cy="17" r="9"></circle>
+        </svg>
+      </div>
     </section>
     <section class="stats" aria-label="Collection summary">
       <div class="stat"><span class="stat-number" id="stat-patterns">0</span><span>patterns collected</span></div>
@@ -27,7 +45,7 @@
     <section class="catalog-section">
       <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
       <div class="controls">
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
+        <label class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
         <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option><option value="missing-lids">Missing lids</option></select>
         <select id="sort-select" aria-label="Sort patterns"><option value="name">Name A-Z</option><option value="year">Year introduced</option><option value="owned">Collection first</option></select>
       </div>
@@ -39,18 +57,18 @@
     <footer><span>A handy little Pyrex tracker.</span><span>Your collection data stays in this browser unless you export it.</span></footer>
   </main>
   <dialog id="piece-dialog" class="piece-dialog"><form id="piece-form" method="dialog">
-    <div class="dialog-head"><div><p class="eyebrow">My collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
+    <div class="dialog-head"><div><p class="eyebrow">Your collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
     <p id="dialog-pattern" class="dialog-pattern"></p><input type="hidden" id="piece-pattern-id"><input type="hidden" id="piece-id">
     <div class="form-grid">
       <label class="wide">Piece or set name<input id="piece-name" placeholder="e.g. Cinderella mixing bowl #443" required></label>
       <label>Piece type<select id="piece-type"><option>Bowl</option><option>Casserole</option><option>Refrigerator dish</option><option>Mixing bowl set</option><option>Serving dish</option><option>Measuring cup</option><option>Storage dish</option><option>Other</option></select></label>
       <label>Quantity<input id="piece-quantity" type="number" min="1" value="1"></label>
-      <fieldset class="wide lid-field"><legend>Lid details</legend><div class="lid-grid"><label>Did it originally include a lid?<select id="lid-original"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Does she have the lid?<select id="lid-owned"><option value="na">Not applicable</option><option value="yes">Yes</option><option value="no">No / missing</option><option value="unknown">Not sure</option></select></label></div></fieldset>
+      <fieldset class="wide lid-field"><legend>Lid details</legend><div class="lid-grid"><label>Did it originally include a lid?<select id="lid-original"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Do you have the lid?<select id="lid-owned"><option value="na">Not applicable</option><option value="yes">Yes</option><option value="no">No / missing</option><option value="unknown">Not sure</option></select></label></div></fieldset>
       <label>Condition<select id="piece-condition"><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>Needs repair / display only</option></select></label>
       <label>Date acquired<input id="piece-date" type="date"></label>
       <label>Price paid<input id="piece-price" type="number" min="0" step="0.01" placeholder="$"></label>
-      <label class="wide">Notes<textarea id="piece-notes" rows="3" placeholder="Where it came from, condition details, matching pieces."></textarea></label>
-      <label class="wide photo-field">Photo of her piece<input id="piece-photo" type="file" accept="image/*"><span class="photo-help">Optional. Stored in this browser as part of the backup.</span><span id="photo-preview" class="photo-preview"></span></label>
+      <label class="wide">Notes<textarea id="piece-notes" rows="3" placeholder="Where you found it, condition details, matching pieces."></textarea></label>
+      <label class="wide photo-field">Photo of your piece<input id="piece-photo" type="file" accept="image/*"><span class="photo-help">Optional. Stored in this browser as part of the backup.</span><span id="photo-preview" class="photo-preview"></span></label>
     </div>
     <div class="dialog-actions"><button type="button" class="danger-button" id="delete-piece" hidden>Remove piece</button><span></span><button type="button" class="quiet-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button">Save piece</button></div>
   </form></dialog>
