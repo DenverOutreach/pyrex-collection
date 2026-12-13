@@ -5,9 +5,66 @@
   const grid = $('#pattern-grid');
   const dialog = $('#piece-dialog');
   const detailsDialog = $('#pattern-details-dialog');
+  const imageViewer = $('#image-viewer-dialog');
+  const viewerImage = $('#image-viewer-image');
+  const viewerCaption = $('#image-viewer-caption');
+  const zoomImageSelector = '#pattern-grid .card-image img, #pattern-details-content .record-images img, #pattern-details-content .object-gallery-card img, #pattern-details-content .variation-list img, #photo-preview img';
+  let lastZoomTrigger = null;
+  let viewerFallbackSrc = '';
   let activeTag = '';
   let toastTimer;
   let pendingPhoto = '';
+
+  function prepareImageZoomTargets(root = document) {
+    root.querySelectorAll(zoomImageSelector).forEach(image => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.setAttribute('aria-haspopup', 'dialog');
+      image.setAttribute('aria-label', `Enlarge ${image.alt || 'Pyrex image'}`);
+      image.title = 'Tap to enlarge';
+    });
+  }
+
+  function openImageViewer(image) {
+    lastZoomTrigger = image;
+    viewerFallbackSrc = image.currentSrc || image.src;
+    const largerSrc = viewerFallbackSrc.replace('/styles/medium/', '/styles/large/');
+    viewerImage.hidden = false;
+    viewerImage.alt = image.alt || 'Enlarged Pyrex collection image';
+    viewerImage.onerror = () => {
+      if (viewerImage.src !== viewerFallbackSrc) viewerImage.src = viewerFallbackSrc;
+      else viewerImage.hidden = true;
+    };
+    viewerImage.onload = () => { viewerImage.hidden = false; };
+    viewerImage.src = largerSrc;
+    viewerCaption.textContent = image.alt || 'Collection image';
+    imageViewer.showModal();
+    $('#image-viewer-close').focus();
+  }
+
+  document.addEventListener('click', event => {
+    const image = event.target.closest?.(zoomImageSelector);
+    if (!image) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openImageViewer(image);
+  }, true);
+
+  document.addEventListener('keydown', event => {
+    const image = event.target.closest?.(zoomImageSelector);
+    if (!image || (event.key !== 'Enter' && event.key !== ' ')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    openImageViewer(image);
+  }, true);
+
+  $('#image-viewer-close').addEventListener('click', () => imageViewer.close());
+  imageViewer.addEventListener('click', event => {
+    if (event.target === imageViewer) imageViewer.close();
+  });
+  imageViewer.addEventListener('close', () => {
+    if (lastZoomTrigger?.isConnected) lastZoomTrigger.focus();
+  });
 
   function loadState() {
     try {
@@ -90,6 +147,7 @@
     grid.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => openDialog(button.dataset.add)));
     grid.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => editPiece(button.dataset.edit)));
     grid.querySelectorAll('[data-wish]').forEach(button => button.addEventListener('click', () => toggleWish(button.dataset.wish)));
+    prepareImageZoomTargets(grid);
   }
 
   function familyName(name) {
@@ -137,6 +195,7 @@
       ${paragraphs.length ? `<section class="record-section"><h3>About this pattern</h3><div class="record-copy">${paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div></section>` : ''}
       <section class="record-section record-tags"><h3>Tags</h3><div>${tags.map(tag => `<span>${escapeHtml(tag)}</span>`).join('')}</div></section>
     `;
+    prepareImageZoomTargets($('#pattern-details-content'));
     $('#close-pattern-dialog').addEventListener('click', () => detailsDialog.close());
     $('#pattern-details-content').querySelector('[data-add-from-detail]').addEventListener('click', event => { const id=event.currentTarget.dataset.addFromDetail; detailsDialog.close(); openDialog(id); });
     $('#pattern-details-content').querySelectorAll('[data-related-pattern]').forEach(button => button.addEventListener('click', () => openPatternDetails(button.dataset.relatedPattern)));
@@ -186,7 +245,7 @@
   $('#piece-photo').addEventListener('change', event => {
     const file = event.target.files?.[0]; if (!file) return;
     if (file.size > 2_500_000) { showToast('Choose a photo under 2.5 MB for a reliable backup'); event.target.value = ''; return; }
-    const reader = new FileReader(); reader.onload = () => { pendingPhoto = reader.result; $('#photo-preview').innerHTML = `<img src="${pendingPhoto}" alt="Preview of collection piece">`; }; reader.readAsDataURL(file);
+    const reader = new FileReader(); reader.onload = () => { pendingPhoto = reader.result; $('#photo-preview').innerHTML = `<img src="${pendingPhoto}" alt="Preview of collection piece">`; prepareImageZoomTargets($('#photo-preview')); }; reader.readAsDataURL(file);
   });
   $('#lid-original').addEventListener('change', () => {
     if ($('#lid-original').value === 'no') $('#lid-owned').value = 'na';
