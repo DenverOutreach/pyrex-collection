@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#15565d">
   <title>Pyrex Collection</title>
   <link rel="preconnect" href="https://pyrex.cmog.org">
-  <link rel="stylesheet" href="atomic-theme-v2.css?v=6">
+  <link rel="stylesheet" href="atomic-theme-v2.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -15,8 +15,8 @@
   </header>
   <main id="top">
     <section class="hero">
-      <div class="hero-copy"><p class="eyebrow">A personal collection journal</p><h1>Every piece has<br><em>a story.</em></h1><p class="hero-subtitle">Keep track of the patterns you love, the pieces you own, and the lids still missing.</p></div>
-      <div class="hero-art" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="pyrex-dish dish-back"></span><span class="pyrex-dish dish-front"><i></i></span><span class="sparkle">?</span></div>
+      <div class="hero-copy"><p class="eyebrow">Her Pyrex collection</p><h1>Her Pyrex<br><em>collection.</em></h1><p class="hero-subtitle">Patterns, pieces, lids, and the wish-list finds she’s still looking for.</p></div>
+      <div class="hero-art" aria-hidden="true"><span class="flower flower-one">✿</span><span class="flower flower-two">✿</span><span class="bowl bowl-blue"></span><span class="bowl bowl-yellow"></span><span class="bowl bowl-red"></span><span class="bowl bowl-green"></span></div>
     </section>
     <section class="stats" aria-label="Collection summary">
       <div class="stat"><span class="stat-number" id="stat-patterns">0</span><span>patterns collected</span></div>
@@ -25,18 +25,18 @@
       <div class="stat"><span class="stat-number" id="stat-wishlist">0</span><span>on the wish list</span></div>
     </section>
     <section class="catalog-section">
-      <div class="section-heading"><div><p class="eyebrow">The pattern library</p><h2>Find your Pyrex</h2></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Explore Corning Museum catalog <span>?</span></a></div>
+      <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
       <div class="controls">
-        <label class="search-box"><span aria-hidden="true">?</span><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
         <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option><option value="missing-lids">Missing lids</option></select>
         <select id="sort-select" aria-label="Sort patterns"><option value="name">Name A-Z</option><option value="year">Year introduced</option><option value="owned">Collection first</option></select>
       </div>
       <div class="filter-row"><div id="tag-filters" class="tag-filters"></div><span class="results-count" id="results-count"></span></div>
       <div id="pattern-grid" class="pattern-grid" aria-live="polite"></div>
-      <div id="empty-state" class="empty-state" hidden><span>?</span><h3>No patterns found</h3><p>Try another search, or clear the filters.</p><button class="text-button" id="clear-filters">Clear filters</button></div>
+      <div id="empty-state" class="empty-state" hidden><span>✿</span><h3>No patterns found</h3><p>Try another search, or clear the filters.</p><button class="text-button" id="clear-filters">Clear filters</button></div>
       <p class="catalog-credit">Pattern information and reference images are credited to <a href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">The Corning Museum of Glass Pyrex Pattern Library</a>. Images load from the Museum's site.</p>
     </section>
-    <footer><span>Made for a collection that keeps growing.</span><span>Your collection data stays in this browser unless you export it.</span></footer>
+    <footer><span>A handy little Pyrex tracker.</span><span>Your collection data stays in this browser unless you export it.</span></footer>
   </main>
   <dialog id="piece-dialog" class="piece-dialog"><form id="piece-form" method="dialog">
     <div class="dialog-head"><div><p class="eyebrow">My collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
