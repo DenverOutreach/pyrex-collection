@@ -101,13 +101,13 @@
     const sort = $('#sort-select').value;
     let list = CATALOG.filter(pattern => {
       const patternPieces = piecesFor(pattern.id);
-      const searchable = [pattern.name, pattern.years, ...pattern.tags, ...patternPieces.flatMap(piece => [piece.name, piece.type, piece.notes])].join(' ').toLowerCase();
+      const objectNames = (CATALOG_GALLERIES.patterns[pattern.id] || []).map(id => CATALOG_OBJECT_NAMES[id] || "");
+      const searchable = [pattern.name, pattern.years, ...pattern.tags, ...objectNames, ...patternPieces.flatMap(piece => [piece.name, piece.type, piece.notes])].join(" ").toLowerCase();
       if (query && !searchable.includes(query)) return false;
       if (activeTag && !pattern.tags.some(tag => tag.toLowerCase() === activeTag)) return false;
       if (filter === 'owned' && !patternPieces.length) return false;
       if (filter === 'wishlist' && !state.wishlist.includes(pattern.id)) return false;
       if (filter === 'unowned' && patternPieces.length) return false;
-      if (filter === 'missing-lids' && !patternPieces.some(piece => piece.lidOriginal === 'yes' && piece.lidOwned === 'no')) return false;
       return true;
     });
     if (sort === 'year') list.sort((a,b) => (a.year || 9999) - (b.year || 9999) || a.name.localeCompare(b.name));
@@ -119,33 +119,25 @@
   function render() {
     updateStats();
     const list = visiblePatterns();
-    $('#results-count').textContent = `${list.length} pattern${list.length === 1 ? '' : 's'}`;
-    $('#empty-state').hidden = list.length !== 0;
+    $("#results-count").textContent = `${list.length} pattern${list.length === 1 ? "" : "s"}`;
+    $("#empty-state").hidden = list.length !== 0;
     grid.innerHTML = list.map(pattern => {
       const pieces = piecesFor(pattern.id);
-      const count = pieces.reduce((sum, piece) => sum + Number(piece.quantity || 1), 0);
-      const missingLids = pieces.filter(piece => piece.lidOriginal === 'yes' && piece.lidOwned === 'no').length;
-      const tags = pattern.tags.slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join('');
-      const years = pattern.years || 'Date not listed';
+      const tags = pattern.tags.slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join("");
+      const years = pattern.years || "Date not listed";
       const images = pattern.images || [pattern.image];
       return `<article class="pattern-card" data-pattern="${escapeHtml(pattern.id)}">
-        <div class="card-image"><img loading="lazy" src="${escapeHtml(images[0])}" alt="${escapeHtml(pattern.name)} reference image" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="image-placeholder" style="display:none">${escapeHtml(pattern.name.slice(0,1))}</span>
-          <span class="year-pill">${escapeHtml(years)}</span>${pieces.length ? `<span class="collection-pill">In collection � ${count}</span>` : ''}
-          <button class="wishlist-button ${state.wishlist.includes(pattern.id) ? 'active' : ''}" data-wish="${escapeHtml(pattern.id)}" aria-label="${state.wishlist.includes(pattern.id) ? 'Remove from' : 'Add to'} wish list">${state.wishlist.includes(pattern.id) ? '' : '?'}</button>
-        </div>
-        <div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-tags">${tags}</div>
-          ${pieces.length ? `<div class="piece-list">${pieces.map(piece => `<button class="piece-chip" data-edit="${escapeHtml(piece.id)}">${escapeHtml(piece.name)}${piece.lidOriginal === 'yes' && piece.lidOwned === 'no' ? ' � lid missing' : ''}</button>`).join('')}</div>` : ''}
-        </div>
-        <div class="card-actions"><button class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern details</button><button data-add="${escapeHtml(pattern.id)}">${pieces.length ? 'Add piece +' : 'Add to collection +'}</button></div>
+        <div class="card-image"><img loading="lazy" src="${escapeHtml(images[0])}" alt="${escapeHtml(pattern.name)} reference image">
+          ${pieces.length ? `<span class="collection-pill">In collection · ${pieces.length}</span>` : ""}
+          <button type="button" class="wishlist-button ${state.wishlist.includes(pattern.id) ? "active" : ""}" data-wish="${escapeHtml(pattern.id)}" aria-label="${state.wishlist.includes(pattern.id) ? "Remove from" : "Add to"} wish list">${state.wishlist.includes(pattern.id) ? "♥" : "♡"}</button>
+        </div><div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-tags">${tags}</div></div>
+        <div class="card-actions"><span class="pattern-date">${escapeHtml(years)}</span><button type="button" class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern pieces</button></div>
       </article>`;
-    }).join('');
-    grid.querySelectorAll('[data-details]').forEach(button => button.addEventListener('click', () => openPatternDetails(button.dataset.details)));
-    grid.querySelectorAll('[data-add]').forEach(button => button.addEventListener('click', () => openDialog(button.dataset.add)));
-    grid.querySelectorAll('[data-edit]').forEach(button => button.addEventListener('click', () => editPiece(button.dataset.edit)));
-    grid.querySelectorAll('[data-wish]').forEach(button => button.addEventListener('click', () => toggleWish(button.dataset.wish)));
+    }).join("");
+    grid.querySelectorAll("[data-details]").forEach(button => button.addEventListener("click", () => openPatternDetails(button.dataset.details)));
+    grid.querySelectorAll("[data-wish]").forEach(button => button.addEventListener("click", () => toggleWish(button.dataset.wish)));
     prepareImageZoomTargets(grid);
   }
-
   function familyName(name) {
     return name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   }
@@ -173,17 +165,19 @@
         <div class="record-summary">
           <div class="record-meta">${record.accession ? `<span><b>Accession</b>${escapeHtml(record.accession)}</span>` : ''}${record.dateIntroduced ? `<span><b>Date introduced</b>${escapeHtml(record.dateIntroduced)}</span>` : ''}<span><b>Manufactured</b>${escapeHtml(years)}</span></div>
           <div class="museum-record-link"><p>The museum record may include individual collection pieces, additional photos, sizes, and related advertisements.</p><a href="${escapeHtml(record.source || pattern.source)}" target="_blank" rel="noopener">Open the full museum record ↗</a></div>
-          <button type="button" class="primary-button" data-add-from-detail="${escapeHtml(pattern.id)}">Add a piece to the collection</button>
         </div>
       </div>
       <section class="record-section object-gallery-section">
         <div class="gallery-section-head"><div><p class="eyebrow">Corning Museum of Glass</p><h3>Collection pieces</h3></div><span class="gallery-count">${museumObjects.length} ${museumObjects.length === 1 ? 'piece' : 'pieces'}</span></div>
-        ${museumObjects.length ? `<div class="object-gallery-grid">${museumObjects.map(item => `
-          <a class="object-gallery-card" href="https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}" target="_blank" rel="noopener" aria-label="Open Corning Museum record for ${escapeHtml(item.name)}">
+        ${museumObjects.length ? `<div class="object-gallery-grid">${museumObjects.map(item => {
+          const ownedPiece = state.pieces.find(piece => piece.objectId === item.id);
+          return `<article class="object-gallery-card">
             <img src="https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">
-            <span class="object-gallery-label">${escapeHtml(item.name)}</span>
-            <span class="gallery-card-link">View object record ↗</span>
-          </a>`).join('')}</div>` : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
+            <span class="object-gallery-label">${escapeHtml(item.name)}</span><div class="object-card-actions">
+              <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
+              <a class="museum-details-button" href="https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Museum details ↗</a>
+            </div></article>`;
+        }).join("")}</div>` : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
         <p class="gallery-credit">Images and object records from the <a href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Corning Museum of Glass Pyrex Pattern Library</a>.</p>
       </section>
       ${related.length ? `<section class="record-section"><h3>Other colors and variations</h3><div class="variation-list">${related.map(item => `<button type="button" data-related-pattern="${escapeHtml(item.id)}"><img src="${escapeHtml((item.images || [item.image])[0])}" alt="" loading="lazy"><span>${escapeHtml(item.name)}</span></button>`).join('')}</div></section>` : ''}
@@ -193,7 +187,11 @@
     `;
     prepareImageZoomTargets($('#pattern-details-content'));
     $('#close-pattern-dialog').addEventListener('click', () => detailsDialog.close());
-    $('#pattern-details-content').querySelector('[data-add-from-detail]').addEventListener('click', event => { const id=event.currentTarget.dataset.addFromDetail; detailsDialog.close(); openDialog(id); });
+    $("#pattern-details-content").querySelectorAll("[data-collect-object]").forEach(button => button.addEventListener("click", event => {
+      const objectId = event.currentTarget.dataset.collectObject;
+      const item = museumObjects.find(object => object.id === objectId);
+      if (item) openDialog(pattern.id, item);
+    }));
     $('#pattern-details-content').querySelectorAll('[data-related-pattern]').forEach(button => button.addEventListener('click', () => openPatternDetails(button.dataset.relatedPattern)));
     detailsDialog.showModal();
   }
@@ -205,47 +203,52 @@
   }
 
   function resetForm() {
-    $('#piece-form').reset(); $('#piece-id').value = ''; pendingPhoto = ''; $('#piece-photo').value = ''; $('#photo-preview').innerHTML = '';
-    $('#piece-quantity').value = 1; $('#lid-original').value = 'unknown'; $('#lid-owned').value = 'na'; $('#delete-piece').hidden = true;
+    $("#piece-form").reset();
+    $("#piece-id").value = "";
+    $("#piece-pattern-id").value = "";
+    $("#piece-object-id").value = "";
+    $("#piece-name").value = "";
+    $("#delete-piece").hidden = true;
+    $("#save-piece-button").textContent = "Add piece";
   }
-  function openDialog(patternId) {
+
+  function openDialog(patternId, museumObject) {
     resetForm();
-    const pattern = CATALOG.find(item => item.id === patternId); if (!pattern) return;
-    $('#dialog-title').textContent = 'Add a piece'; $('#dialog-pattern').textContent = pattern.name; $('#piece-pattern-id').value = patternId;
-    $('#piece-name').value = pattern.name; dialog.showModal();
+    const pattern = CATALOG.find(item => item.id === patternId);
+    if (!pattern || !museumObject) return;
+    const existing = state.pieces.find(piece => piece.objectId === museumObject.id);
+    $("#dialog-title").textContent = existing ? "Collection details" : "Add a piece";
+    $("#dialog-pattern").textContent = museumObject.name;
+    $("#piece-pattern-id").value = patternId;
+    $("#piece-object-id").value = museumObject.id;
+    $("#piece-name").value = museumObject.name;
+    if (existing) {
+      $("#piece-id").value = existing.id;
+      $("#piece-date").value = existing.date || "";
+      $("#piece-condition").value = existing.condition || "";
+      $("#piece-complete").value = existing.complete || "";
+      $("#piece-notes").value = existing.notes || "";
+      $("#delete-piece").hidden = false;
+      $("#save-piece-button").textContent = "Save changes";
+    }
+    dialog.showModal();
   }
-  function editPiece(pieceId) {
-    const piece = state.pieces.find(item => item.id === pieceId); if (!piece) return;
-    resetForm(); const pattern = CATALOG.find(item => item.id === piece.patternId);
-    $('#dialog-title').textContent = 'Edit this piece'; $('#dialog-pattern').textContent = pattern?.name || ''; $('#piece-pattern-id').value = piece.patternId; $('#piece-id').value = piece.id;
-    $('#piece-name').value = piece.name || ''; $('#piece-type').value = piece.type || 'Other'; $('#piece-quantity').value = piece.quantity || 1;
-    $('#lid-original').value = piece.lidOriginal || 'unknown'; $('#lid-owned').value = piece.lidOwned || 'na'; $('#piece-condition').value = piece.condition || 'Good';
-    $('#piece-date').value = piece.date || ''; $('#piece-price').value = piece.price || ''; $('#piece-notes').value = piece.notes || ''; pendingPhoto = piece.photo || '';
-    if (pendingPhoto) $('#photo-preview').innerHTML = `<img src="${pendingPhoto}" alt="Saved photo of this piece">`;
-    $('#delete-piece').hidden = false; dialog.showModal();
-  }
-
-  $('#piece-form').addEventListener('submit', event => {
+  $("#piece-form").addEventListener("submit", event => {
     event.preventDefault();
-    const id = $('#piece-id').value || `piece-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
-    const piece = { id, patternId: $('#piece-pattern-id').value, name: $('#piece-name').value.trim(), type: $('#piece-type').value, quantity: Math.max(1, Number($('#piece-quantity').value) || 1), lidOriginal: $('#lid-original').value, lidOwned: $('#lid-owned').value, condition: $('#piece-condition').value, date: $('#piece-date').value, price: $('#piece-price').value, notes: $('#piece-notes').value.trim(), photo: pendingPhoto };
-    const existing = state.pieces.findIndex(item => item.id === id);
-    if (existing >= 0) state.pieces[existing] = piece; else state.pieces.push(piece);
-    saveState(); dialog.close(); render(); showToast(existing >= 0 ? 'Piece updated' : 'Piece added to the collection');
+    const objectId = $("#piece-object-id").value;
+    const existingIndex = state.pieces.findIndex(piece => piece.objectId === objectId);
+    const oldPiece = existingIndex >= 0 ? state.pieces[existingIndex] : null;
+    const piece = {
+      id: oldPiece?.id || `cmog-${objectId}`, objectId, patternId: $("#piece-pattern-id").value, name: $("#piece-name").value,
+      condition: $("#piece-condition").value, date: $("#piece-date").value, complete: $("#piece-complete").value, notes: $("#piece-notes").value.trim()
+    };
+    if (existingIndex >= 0) state.pieces[existingIndex] = { ...oldPiece, ...piece };
+    else state.pieces.push(piece);
+    saveState(); dialog.close(); render(); showToast(oldPiece ? "Collection details saved" : "Piece added to the collection");
   });
-
   $('#delete-piece').addEventListener('click', () => {
     const id = $('#piece-id').value; const index = state.pieces.findIndex(piece => piece.id === id);
     if (index >= 0) { state.pieces.splice(index, 1); saveState(); dialog.close(); render(); showToast('Piece removed from collection'); }
-  });
-  $('#piece-photo').addEventListener('change', event => {
-    const file = event.target.files?.[0]; if (!file) return;
-    if (file.size > 2_500_000) { showToast('Choose a photo under 2.5 MB for a reliable backup'); event.target.value = ''; return; }
-    const reader = new FileReader(); reader.onload = () => { pendingPhoto = reader.result; $('#photo-preview').innerHTML = `<img src="${pendingPhoto}" alt="Preview of collection piece">`; prepareImageZoomTargets($('#photo-preview')); }; reader.readAsDataURL(file);
-  });
-  $('#lid-original').addEventListener('change', () => {
-    if ($('#lid-original').value === 'no') $('#lid-owned').value = 'na';
-    else if ($('#lid-original').value === 'yes' && $('#lid-owned').value === 'na') $('#lid-owned').value = 'no';
   });
   $('#close-dialog').addEventListener('click', () => dialog.close()); $('#cancel-dialog').addEventListener('click', () => dialog.close());
   $('#search-input').addEventListener('input', render); $('#view-filter').addEventListener('change', render); $('#sort-select').addEventListener('change', render);
