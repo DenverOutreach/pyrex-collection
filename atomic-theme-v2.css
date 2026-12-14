@@ -374,3 +374,33 @@ body {
 @supports not (overflow-x: clip) {
   html, body { overflow-x: hidden; }
 }
+
+
+/* Larger, higher-contrast controls for browsing and tracking individual pieces. */
+.pattern-card .card-actions{display:grid;grid-template-columns:1fr;gap:9px;align-items:stretch}
+.pattern-date{display:flex;align-items:center;min-height:44px;padding:8px 10px;background:#f2c753;border:2px solid #18343b;color:#18343b;font:700 16px/1.3 'DM Sans',sans-serif}
+.pattern-card .detail-button{min-height:48px;padding:10px 12px;background:#15565d;color:#fff9e9;border:2px solid #18343b;box-shadow:2px 2px 0 #18343b;text-decoration:none;font:700 15px/1.2 'DM Sans',sans-serif}
+.pattern-card .detail-button:hover{background:#0d444b;color:#fff}
+.object-gallery-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.object-gallery-card{border:2px solid #18343b;border-radius:5px;background:#fff9e9;color:#18343b}
+.object-gallery-label{padding:11px 11px 6px;color:#18343b;font:700 16px/1.35 'DM Sans',sans-serif}
+.object-card-actions{display:grid;gap:8px;padding:9px 10px 11px}
+.object-collect-button,.museum-details-button{display:flex;align-items:center;justify-content:center;min-height:50px;padding:10px 12px;border:2px solid #18343b;border-radius:4px;text-align:center;font:700 15px/1.25 'DM Sans',sans-serif}
+.object-collect-button{background:#15565d;color:#fff9e9;cursor:pointer;box-shadow:2px 2px 0 #18343b}
+.object-collect-button:hover{background:#0d444b}
+.object-collect-button.is-owned{background:#f2c753;color:#18343b}
+.museum-details-button{background:#fff9e9;color:#15565d;text-decoration:underline;text-underline-offset:3px}
+#piece-dialog{width:min(560px,calc(100% - 28px));max-height:90dvh;padding:0;overflow:auto}
+#piece-dialog form{padding:24px clamp(18px,5vw,30px)}
+#piece-dialog .dialog-pattern{font-size:17px;font-weight:700;color:#15565d;line-height:1.4}
+#piece-dialog .form-grid{grid-template-columns:1fr;gap:15px}
+#piece-dialog .form-grid>label{font-size:15px;line-height:1.35;color:#18343b}
+#piece-dialog .form-grid input,#piece-dialog .form-grid select,#piece-dialog .form-grid textarea{min-height:50px;font:16px/1.4 'DM Sans',sans-serif;color:#18343b;background:#fffdf6;border:2px solid #657477;border-radius:4px;padding:10px 12px}
+#piece-dialog .form-grid textarea{min-height:108px;resize:vertical}
+#piece-dialog .dialog-actions{flex-wrap:wrap;gap:10px}
+#piece-dialog .dialog-actions .quiet-button,#piece-dialog .dialog-actions .primary-button,#piece-dialog .dialog-actions .danger-button{min-height:48px;font-size:14px}
+.record-date,.record-facts,.record-copy{font-size:16px;line-height:1.65}
+.record-meta span{font-size:15px;line-height:1.45}
+.record-meta b{font-size:12px}
+.gallery-count{font-size:14px}
+@media(max-width:560px){.object-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.object-collect-button,.museum-details-button{font-size:14px;min-height:52px}.pattern-card .detail-button{font-size:14px}}
