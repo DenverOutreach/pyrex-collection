@@ -168,7 +168,7 @@
         </div>
       </div>
       <section class="record-section object-gallery-section">
-        <div class="gallery-section-head"><div><p class="eyebrow">Corning Museum of Glass</p><h3>Collection pieces</h3></div><span class="gallery-count">${museumObjects.length} ${museumObjects.length === 1 ? 'piece' : 'pieces'}</span></div>
+        <div class="gallery-section-head"><div><p class="eyebrow">Corning Museum of Glass</p><h3>Pattern pieces</h3></div><span class="gallery-count">${museumObjects.length} ${museumObjects.length === 1 ? 'piece' : 'pieces'}</span></div>
         ${museumObjects.length ? `<div class="object-gallery-grid">${museumObjects.map(item => {
           const ownedPiece = state.pieces.find(piece => piece.objectId === item.id);
           return `<article class="object-gallery-card">
