@@ -76,7 +76,7 @@
   function objectIdsFor(patternId) { return CATALOG_GALLERIES.patterns[patternId] || []; }
   function isObjectOwned(objectId) { return state.pieces.some(piece => String(piece.objectId) === String(objectId)); }
   function isObjectWishlisted(objectId) { return state.wishlist.some(id => String(id) === String(objectId)); }
-  function objectImageUrl(image) { return /^https?:\\/\\//i.test(image) ? image : `https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${image}`; }
+  function objectImageUrl(image) { return image.startsWith('https://') || image.startsWith('http://') ? image : `https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${image}`; }
   function countWishlistedObjects() {
     const allObjectIds = new Set(Object.values(CATALOG_GALLERIES.patterns).flat().map(String));
     return state.wishlist.filter(id => allObjectIds.has(String(id))).length;
