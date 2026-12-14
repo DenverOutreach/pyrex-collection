@@ -7,31 +7,34 @@
   <meta name="apple-mobile-web-app-title" content="Pyrex">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>Pyrex Collection</title>
+  <title>Pyrex Collector</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/pyrex-icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/pyrex-icon-180.png">
   <link rel="preconnect" href="https://pyrex.cmog.org">
-  <link rel="stylesheet" href="atomic-theme-v2.css?v=18">
+  <link rel="stylesheet" href="atomic-theme-v2.css?v=19">
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Pyrex Collection home"><span class="brand-mark">P</span><span>Pyrex <b>Collection</b></span></a>
+    <a class="brand" href="#top" aria-label="Pyrex Collector home"><span class="brand-mark">P</span><span>Pyrex <b>Collector</b></span></a>
     <div class="top-actions"><button class="quiet-button" id="export-button">Export backup</button><label class="quiet-button import-button">Import backup<input id="import-file" type="file" accept="application/json,.json" hidden></label></div>
   </header>
   <main id="top">
     <section class="hero atomic-hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title"><span class="hero-owner">MY</span><span class="hero-pyrex">PYREX</span><span class="hero-collection">COLLECTION</span></h1>
+        <h1 id="hero-title"><span class="hero-pyrex">PYREX</span><span class="hero-collector">COLLECTOR</span></h1>
       </div>
       <div class="atomic-hero-art" aria-hidden="true">
         <img class="retro-dish-art" src="assets/jen-pyrex-collection-art.png" alt="">
       </div>
     </section>
     <section class="stats" aria-label="Collection summary">
-      <div class="stat"><span class="stat-number" id="stat-patterns">0</span><span>patterns collected</span></div>
-      <div class="stat"><span class="stat-number" id="stat-pieces">0</span><span>pieces tracked</span></div>
-      <div class="stat"><span class="stat-number" id="stat-wishlist">0</span><span>on the wish list</span></div>
+      <button type="button" class="stat summary-stat" id="summary-collected" data-summary-filter="owned" aria-controls="pattern-grid" aria-pressed="false">
+        <span class="stat-number" id="stat-pieces">0</span><span>Pieces collected</span>
+      </button>
+      <button type="button" class="stat summary-stat" id="summary-wishlist" data-summary-filter="wishlist" aria-controls="pattern-grid" aria-pressed="false">
+        <span class="stat-number" id="stat-wishlist">0</span><span>On your wish list</span>
+      </button>
     </section>
     <section class="catalog-section">
       <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2><p class="image-tap-hint">Tap any image to see it larger.</p></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
@@ -70,7 +73,7 @@
   <script src="catalog-details.js?v=11"></script>
   <script src="catalog-galleries.js?v=1"></script>
   <script src="catalog-object-names.js?v=1"></script>
-  <script src="app.js?v=18"></script>
+  <script src="app.js?v=19"></script>
 </body>
 </html>
 
