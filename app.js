@@ -76,6 +76,7 @@
   function objectIdsFor(patternId) { return CATALOG_GALLERIES.patterns[patternId] || []; }
   function isObjectOwned(objectId) { return state.pieces.some(piece => String(piece.objectId) === String(objectId)); }
   function isObjectWishlisted(objectId) { return state.wishlist.some(id => String(id) === String(objectId)); }
+  function objectImageUrl(image) { return /^https?:\\/\\//i.test(image) ? image : `https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${image}`; }
   function countWishlistedObjects() {
     const allObjectIds = new Set(Object.values(CATALOG_GALLERIES.patterns).flat().map(String));
     return state.wishlist.filter(id => allObjectIds.has(String(id))).length;
@@ -184,7 +185,7 @@
         ${museumObjects.length ? `<div class="object-gallery-grid">${museumObjects.map(item => {
           const ownedPiece = state.pieces.find(piece => piece.objectId === item.id);
           return `<article class="object-gallery-card">
-            <img src="https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">
+            <img src="${escapeHtml(objectImageUrl(item.image))}" alt="${escapeHtml(item.name)}" loading="lazy">
             <button type="button" class="piece-wishlist-button ${isObjectWishlisted(item.id) ? "active" : ""}" data-wish-object="${escapeHtml(item.id)}" aria-label="${isObjectWishlisted(item.id) ? "Remove from" : "Add to"} wish list" aria-pressed="${isObjectWishlisted(item.id)}">${isObjectWishlisted(item.id) ? "♥" : "♡"}</button>
             <span class="object-gallery-label">${escapeHtml(item.name)}</span><div class="object-card-actions">
               <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
