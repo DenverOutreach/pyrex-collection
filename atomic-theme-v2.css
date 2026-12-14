@@ -359,3 +359,18 @@ footer{border-top:2px solid var(--ink);color:#657477}
 /* Enlarge even small museum thumbnails to the available screen area */
 #image-viewer-image{width:96vw;height:calc(100dvh - 126px);max-width:96vw;max-height:calc(100dvh - 126px);object-fit:contain}
 @media(max-width:600px){#image-viewer-image{width:98vw;height:calc(100dvh - 132px);max-width:98vw;max-height:calc(100dvh - 132px)}}
+
+
+/* Keep touch scrolling vertically on the page and clip incidental horizontal overflow. */
+html {
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+}
+@supports not (overflow-x: clip) {
+  html, body { overflow-x: hidden; }
+}
