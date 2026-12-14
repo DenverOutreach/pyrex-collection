@@ -190,7 +190,7 @@
               <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
               <a class="museum-details-button" href="https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Museum details ↗</a>
             </div></article>`;
-        }).join("")}</div>` : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
+        }).join("")}</div>` : allMuseumObjects.length ? '<p class="gallery-empty">No pieces match this view.</p>' : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
         <p class="gallery-credit">Images and object records from the <a href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Corning Museum of Glass Pyrex Pattern Library</a>.</p>
       </section>
       ${related.length ? `<section class="record-section"><h3>Other colors and variations</h3><div class="variation-list">${related.map(item => `<button type="button" data-related-pattern="${escapeHtml(item.id)}"><img src="${escapeHtml((item.images || [item.image])[0])}" alt="" loading="lazy"><span>${escapeHtml(item.name)}</span></button>`).join('')}</div></section>` : ''}
