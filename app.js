@@ -184,12 +184,13 @@
         <div class="gallery-section-head"><div><p class="eyebrow">Corning Museum of Glass</p><h3>Pattern pieces</h3></div><span class="gallery-count">${museumObjects.length} ${museumObjects.length === 1 ? 'piece' : 'pieces'}</span></div>
         ${museumObjects.length ? `<div class="object-gallery-grid">${museumObjects.map(item => {
           const ownedPiece = state.pieces.find(piece => piece.objectId === item.id);
+          const museumDetailsUrl = CATALOG_GALLERIES.links?.[item.id] || `https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}`;
           return `<article class="object-gallery-card">
             <img src="${escapeHtml(objectImageUrl(item.image))}" alt="${escapeHtml(item.name)}" loading="lazy">
             <button type="button" class="piece-wishlist-button ${isObjectWishlisted(item.id) ? "active" : ""}" data-wish-object="${escapeHtml(item.id)}" aria-label="${isObjectWishlisted(item.id) ? "Remove from" : "Add to"} wish list" aria-pressed="${isObjectWishlisted(item.id)}">${isObjectWishlisted(item.id) ? "♥" : "♡"}</button>
             <span class="object-gallery-label">${escapeHtml(item.name)}</span><div class="object-card-actions">
               <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
-              <a class="museum-details-button" href="https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Museum details ↗</a>
+              <a class="museum-details-button" href="${escapeHtml(museumDetailsUrl)}" target="_blank" rel="noopener">Museum details ↗</a>
             </div></article>`;
         }).join("")}</div>` : allMuseumObjects.length ? '<p class="gallery-empty">No pieces match this view.</p>' : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
         <p class="gallery-credit">Images and object records from the <a href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Corning Museum of Glass Pyrex Pattern Library</a>.</p>
