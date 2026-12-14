@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/pyrex-icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/pyrex-icon-180.png">
   <link rel="preconnect" href="https://pyrex.cmog.org">
-  <link rel="stylesheet" href="atomic-theme-v2.css?v=17">
+  <link rel="stylesheet" href="atomic-theme-v2.css?v=18">
 </head>
 <body>
   <header class="topbar">
@@ -37,7 +37,7 @@
       <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2><p class="image-tap-hint">Tap any image to see it larger.</p></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
       <div class="controls">
         <label class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
-        <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option><option value="missing-lids">Missing lids</option></select>
+        <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option></select>
         <select id="sort-select" aria-label="Sort patterns"><option value="name">Name A-Z</option><option value="year">Year introduced</option><option value="owned">Collection first</option></select>
       </div>
       <div class="filter-row"><div id="tag-filters" class="tag-filters"></div><span class="results-count" id="results-count"></span></div>
@@ -54,27 +54,23 @@
   </dialog>
   <dialog id="pattern-details-dialog" class="pattern-details-dialog"><div id="pattern-details-content"></div></dialog>
   <dialog id="piece-dialog" class="piece-dialog"><form id="piece-form" method="dialog">
-    <div class="dialog-head"><div><p class="eyebrow">Your collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">x</button></div>
-    <p id="dialog-pattern" class="dialog-pattern"></p><input type="hidden" id="piece-pattern-id"><input type="hidden" id="piece-id">
-    <div class="form-grid">
-      <label class="wide">Piece or set name<input id="piece-name" placeholder="e.g. Cinderella mixing bowl #443" required></label>
-      <label>Piece type<select id="piece-type"><option>Bowl</option><option>Casserole</option><option>Refrigerator dish</option><option>Mixing bowl set</option><option>Serving dish</option><option>Measuring cup</option><option>Storage dish</option><option>Other</option></select></label>
-      <label>Quantity<input id="piece-quantity" type="number" min="1" value="1"></label>
-      <fieldset class="wide lid-field"><legend>Lid details</legend><div class="lid-grid"><label>Did it originally include a lid?<select id="lid-original"><option value="unknown">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label><label>Do you have the lid?<select id="lid-owned"><option value="na">Not applicable</option><option value="yes">Yes</option><option value="no">No / missing</option><option value="unknown">Not sure</option></select></label></div></fieldset>
-      <label>Condition<select id="piece-condition"><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>Needs repair / display only</option></select></label>
+    <div class="dialog-head"><div><p class="eyebrow">Your collection</p><h2 id="dialog-title">Add a piece</h2></div><button class="icon-button" type="button" id="close-dialog" aria-label="Close">×</button></div>
+    <p id="dialog-pattern" class="dialog-pattern"></p>
+    <input type="hidden" id="piece-pattern-id"><input type="hidden" id="piece-id"><input type="hidden" id="piece-object-id"><input type="hidden" id="piece-name">
+    <div class="form-grid collection-piece-fields">
       <label>Date acquired<input id="piece-date" type="date"></label>
-      <label>Price paid<input id="piece-price" type="number" min="0" step="0.01" placeholder="$"></label>
-      <label class="wide">Notes<textarea id="piece-notes" rows="3" placeholder="Where you found it, condition details, matching pieces."></textarea></label>
-      <label class="wide photo-field">Photo of your piece<input id="piece-photo" type="file" accept="image/*"><span class="photo-help">Optional. Stored in this browser as part of the backup.</span><span id="photo-preview" class="photo-preview"></span></label>
+      <label>Condition<select id="piece-condition"><option value="">Choose condition</option><option>Excellent</option><option>Very good</option><option>Good</option><option>Fair</option><option>Needs repair / display only</option></select></label>
+      <label class="wide">Complete?<select id="piece-complete"><option value="">Choose yes or no</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+      <label class="wide">Notes<textarea id="piece-notes" rows="4"></textarea></label>
     </div>
-    <div class="dialog-actions"><button type="button" class="danger-button" id="delete-piece" hidden>Remove piece</button><span></span><button type="button" class="quiet-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button">Save piece</button></div>
+    <div class="dialog-actions"><button type="button" class="danger-button" id="delete-piece" hidden>Remove piece</button><span></span><button type="button" class="quiet-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button" id="save-piece-button">Add piece</button></div>
   </form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="catalog.js"></script>
   <script src="catalog-details.js?v=11"></script>
   <script src="catalog-galleries.js?v=1"></script>
   <script src="catalog-object-names.js?v=1"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
 
