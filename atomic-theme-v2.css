@@ -416,6 +416,7 @@ body {
 .stat.summary-stat:focus-visible{outline:4px solid #d76f55;outline-offset:3px}
 .stat.summary-stat span:last-child{font-size:15px;font-weight:700;color:#18343b}
 .pattern-date{min-height:0;padding:4px 2px;background:transparent;border:0;color:#18343b;font:700 15px/1.35 'DM Sans',sans-serif}
+.object-gallery-card{position:relative}
 .piece-wishlist-button{position:absolute;z-index:2;top:9px;right:9px;width:48px;height:48px;padding:0;border:2px solid #18343b;border-radius:50%;background:#fff9e9;color:#15565d;font:700 27px/1 'DM Sans',sans-serif;cursor:pointer;box-shadow:2px 2px 0 rgba(24,52,59,.35)}
 .piece-wishlist-button.active{background:#fff9e9;color:#bf493f}
 .piece-wishlist-button:focus-visible{outline:4px solid #e9b544;outline-offset:3px}
