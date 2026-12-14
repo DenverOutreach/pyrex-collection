@@ -306,7 +306,7 @@ footer{border-top:2px solid var(--ink);color:#657477}
 
 /* Hand-drawn dish illustration and balanced owner title */
 .atomic-hero .hero-owner,.atomic-hero .hero-collection{font-size:clamp(34px,4.05vw,53px);font-weight:700;letter-spacing:.015em;color:var(--atomic-ink);line-height:1.04;margin:0}.atomic-hero h1{gap:7px}
-.atomic-hero .hero-pyrex{font-size:clamp(68px,8.3vw,108px);letter-spacing:-.075em;line-height:.93;margin:0}
+.atomic-hero .hero-pyrex{font-size:clamp(68px,8.3vw,108px);letter-spacing:-.075em;line-height:.93;margin:0;transform:translateY(4px)}
 
 .atomic-hero-art{width:min(100%,470px);aspect-ratio:1.28;overflow:visible}
 .atomic-hero-art:before{display:none}
