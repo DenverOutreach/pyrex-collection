@@ -81,7 +81,7 @@
 
   function updateStats() {
     $('#stat-patterns').textContent = countOwned();
-    $('#stat-pieces').textContent = state.pieces.reduce((sum, piece) => sum + (Number(piece.quantity) || 1), 0);
+    $('#stat-pieces').textContent = state.pieces.length;
     $('#stat-wishlist').textContent = state.wishlist.length;
   }
 
