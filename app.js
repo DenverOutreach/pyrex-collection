@@ -73,16 +73,24 @@
   function escapeHtml(value = '') { return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
   function piecesFor(id) { return state.pieces.filter(piece => piece.patternId === id); }
   function isOwned(id) { return piecesFor(id).length > 0; }
-  function countOwned() { return new Set(state.pieces.map(piece => piece.patternId)).size; }
+  function objectIdsFor(patternId) { return CATALOG_GALLERIES.patterns[patternId] || []; }
+  function isObjectOwned(objectId) { return state.pieces.some(piece => String(piece.objectId) === String(objectId)); }
+  function isObjectWishlisted(objectId) { return state.wishlist.some(id => String(id) === String(objectId)); }
+  function countWishlistedObjects() {
+    const allObjectIds = new Set(Object.values(CATALOG_GALLERIES.patterns).flat().map(String));
+    return state.wishlist.filter(id => allObjectIds.has(String(id))).length;
+  }
   function showToast(message) {
     const toast = $('#toast'); toast.textContent = message; toast.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
   }
 
   function updateStats() {
-    $('#stat-patterns').textContent = countOwned();
     $('#stat-pieces').textContent = state.pieces.length;
-    $('#stat-wishlist').textContent = state.wishlist.length;
+    $('#stat-wishlist').textContent = countWishlistedObjects();
+    document.querySelectorAll('[data-summary-filter]').forEach(button => {
+      button.setAttribute('aria-pressed', String($('#view-filter').value === button.dataset.summaryFilter));
+    });
   }
 
   function updateTagFilters() {
@@ -106,7 +114,7 @@
       if (query && !searchable.includes(query)) return false;
       if (activeTag && !pattern.tags.some(tag => tag.toLowerCase() === activeTag)) return false;
       if (filter === 'owned' && !patternPieces.length) return false;
-      if (filter === 'wishlist' && !state.wishlist.includes(pattern.id)) return false;
+      if (filter === 'wishlist' && !objectIdsFor(pattern.id).some(id => isObjectWishlisted(id))) return false;
       if (filter === 'unowned' && patternPieces.length) return false;
       return true;
     });
@@ -129,13 +137,11 @@
       return `<article class="pattern-card" data-pattern="${escapeHtml(pattern.id)}">
         <div class="card-image"><img loading="lazy" src="${escapeHtml(images[0])}" alt="${escapeHtml(pattern.name)} reference image">
           ${pieces.length ? `<span class="collection-pill">In collection · ${pieces.length}</span>` : ""}
-          <button type="button" class="wishlist-button ${state.wishlist.includes(pattern.id) ? "active" : ""}" data-wish="${escapeHtml(pattern.id)}" aria-label="${state.wishlist.includes(pattern.id) ? "Remove from" : "Add to"} wish list">${state.wishlist.includes(pattern.id) ? "♥" : "♡"}</button>
         </div><div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-tags">${tags}</div></div>
         <div class="card-actions"><span class="pattern-date">${escapeHtml(years)}</span><button type="button" class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern pieces</button></div>
       </article>`;
     }).join("");
     grid.querySelectorAll("[data-details]").forEach(button => button.addEventListener("click", () => openPatternDetails(button.dataset.details)));
-    grid.querySelectorAll("[data-wish]").forEach(button => button.addEventListener("click", () => toggleWish(button.dataset.wish)));
     prepareImageZoomTargets(grid);
   }
   function familyName(name) {
@@ -154,7 +160,13 @@
     const paragraphs = (record.description || '').split('\n').filter(Boolean);
     const tags = [...new Set([...(record.tags || '').split(',').map(tag => tag.trim()), ...pattern.tags])].filter(Boolean);
     const galleryIds = CATALOG_GALLERIES.patterns[pattern.id] || [];
-    const museumObjects = galleryIds.map(id => ({ id, name: CATALOG_OBJECT_NAMES[id] || 'Pyrex piece', image: CATALOG_GALLERIES.objects[id] })).filter(item => item.image);
+    const allMuseumObjects = galleryIds.map(id => ({ id, name: CATALOG_OBJECT_NAMES[id] || 'Pyrex piece', image: CATALOG_GALLERIES.objects[id] })).filter(item => item.image);
+    const itemFilter = $('#view-filter').value;
+    const museumObjects = allMuseumObjects.filter(item => {
+      if (itemFilter === 'owned') return isObjectOwned(item.id);
+      if (itemFilter === 'wishlist') return isObjectWishlisted(item.id);
+      return true;
+    });
     $('#pattern-details-content').innerHTML = `
       <div class="record-heading">
         <div><p class="eyebrow">Pattern record</p><h2>${escapeHtml(pattern.name)}</h2><p class="record-date">${escapeHtml(years)}${record.dateIntroduced ? ` · Introduced ${escapeHtml(record.dateIntroduced)}` : ''}</p></div>
@@ -173,6 +185,7 @@
           const ownedPiece = state.pieces.find(piece => piece.objectId === item.id);
           return `<article class="object-gallery-card">
             <img src="https://pyrex.cmog.org/sites/pyrex.cmog.org/files/styles/medium/public/cmog_objects/${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy">
+            <button type="button" class="piece-wishlist-button ${isObjectWishlisted(item.id) ? "active" : ""}" data-wish-object="${escapeHtml(item.id)}" aria-label="${isObjectWishlisted(item.id) ? "Remove from" : "Add to"} wish list" aria-pressed="${isObjectWishlisted(item.id)}">${isObjectWishlisted(item.id) ? "♥" : "♡"}</button>
             <span class="object-gallery-label">${escapeHtml(item.name)}</span><div class="object-card-actions">
               <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
               <a class="museum-details-button" href="https://glasscollection.cmog.org/objects/${encodeURIComponent(item.id)}" target="_blank" rel="noopener">Museum details ↗</a>
@@ -192,14 +205,25 @@
       const item = museumObjects.find(object => object.id === objectId);
       if (item) openDialog(pattern.id, item);
     }));
+    $("#pattern-details-content").querySelectorAll("[data-wish-object]").forEach(button => button.addEventListener("click", event => toggleWish(event.currentTarget.dataset.wishObject, event.currentTarget, pattern.id)));
     $('#pattern-details-content').querySelectorAll('[data-related-pattern]').forEach(button => button.addEventListener('click', () => openPatternDetails(button.dataset.relatedPattern)));
     detailsDialog.showModal();
   }
 
-  function toggleWish(id) {
-    const index = state.wishlist.indexOf(id);
-    if (index >= 0) state.wishlist.splice(index, 1); else state.wishlist.push(id);
+  function toggleWish(id, button, patternId) {
+    const index = state.wishlist.findIndex(item => String(item) === String(id));
+    if (index >= 0) state.wishlist.splice(index, 1); else state.wishlist.push(String(id));
+    if (button) {
+      const active = index < 0;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', active ? 'Remove from wish list' : 'Add to wish list');
+      button.textContent = active ? '♥' : '♡';
+    }
+    const refreshDetails = detailsDialog.open && patternId;
+    if (refreshDetails) detailsDialog.close();
     saveState(); render(); showToast(index >= 0 ? 'Removed from wish list' : 'Added to wish list');
+    if (refreshDetails) openPatternDetails(patternId);
   }
 
   function resetForm() {
@@ -251,6 +275,12 @@
     if (index >= 0) { state.pieces.splice(index, 1); saveState(); dialog.close(); render(); showToast('Piece removed from collection'); }
   });
   $('#close-dialog').addEventListener('click', () => dialog.close()); $('#cancel-dialog').addEventListener('click', () => dialog.close());
+  document.querySelectorAll('[data-summary-filter]').forEach(button => button.addEventListener('click', () => {
+    const filter = $('#view-filter');
+    filter.value = filter.value === button.dataset.summaryFilter ? 'all' : button.dataset.summaryFilter;
+    render();
+    $('.catalog-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   $('#search-input').addEventListener('input', render); $('#view-filter').addEventListener('change', render); $('#sort-select').addEventListener('change', render);
   $('#clear-filters').addEventListener('click', () => { $('#search-input').value = ''; $('#view-filter').value = 'all'; activeTag = ''; updateTagFilters(); render(); });
   document.addEventListener('keydown', event => { if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#search-input').focus(); } });
