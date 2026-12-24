@@ -188,8 +188,10 @@
           return `<article class="object-gallery-card">
             <img src="${escapeHtml(objectImageUrl(item.image))}" alt="${escapeHtml(item.name)}" loading="lazy">
             <button type="button" class="piece-wishlist-button ${isObjectWishlisted(item.id) ? "active" : ""}" data-wish-object="${escapeHtml(item.id)}" aria-label="${isObjectWishlisted(item.id) ? "Remove from" : "Add to"} wish list" aria-pressed="${isObjectWishlisted(item.id)}">${isObjectWishlisted(item.id) ? "♥" : "♡"}</button>
-            <span class="object-gallery-label">${escapeHtml(item.name)}</span><div class="object-card-actions">
-              <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
+            <span class="object-gallery-label">${escapeHtml(item.name)}</span>
+            ${(ownedPiece || isObjectWishlisted(item.id)) ? `<div class="piece-state-labels" aria-label="Piece status">${ownedPiece ? '<span class="piece-state-label">In collection</span>' : ''}${isObjectWishlisted(item.id) ? '<span class="piece-state-label wish-state">On wish list</span>' : ''}</div>` : ''}
+            <div class="object-card-actions">
+              <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}" aria-pressed="${Boolean(ownedPiece)}" aria-label="${ownedPiece ? "Edit collection entry for" : "Add to collection"}: ${escapeHtml(item.name)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
               <a class="museum-details-button" href="${escapeHtml(museumDetailsUrl)}" target="_blank" rel="noopener">Museum details ↗</a>
             </div></article>`;
         }).join("")}</div>` : allMuseumObjects.length ? '<p class="gallery-empty">No pieces match this view.</p>' : '<p class="gallery-empty">No collection object images are listed for this pattern yet.</p>'}
@@ -303,6 +305,20 @@
     } catch { showToast('Could not read that backup file'); }
     event.target.value = '';
   });
+
+  const textScaleSteps = [1, 1.15, 1.3];
+  const textScaleLabels = ["Standard", "Large", "Larger"];
+  let textScaleIndex = Math.min(textScaleSteps.length - 1, Math.max(0, Number(localStorage.getItem('pyrex-text-size-index') || 0)));
+  function applyTextScale() {
+    document.documentElement.style.setProperty('--accessible-text-scale', textScaleSteps[textScaleIndex]);
+    $('#text-size-status').textContent = textScaleLabels[textScaleIndex];
+    $('#text-smaller').disabled = textScaleIndex === 0;
+    $('#text-larger').disabled = textScaleIndex === textScaleSteps.length - 1;
+    localStorage.setItem('pyrex-text-size-index', String(textScaleIndex));
+  }
+  $('#text-smaller').addEventListener('click', () => { textScaleIndex = Math.max(0, textScaleIndex - 1); applyTextScale(); });
+  $('#text-larger').addEventListener('click', () => { textScaleIndex = Math.min(textScaleSteps.length - 1, textScaleIndex + 1); applyTextScale(); });
+  applyTextScale();
 
   updateTagFilters(); render();
 })();
