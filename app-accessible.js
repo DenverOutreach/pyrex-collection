@@ -63,10 +63,16 @@
     if (lastZoomTrigger?.isConnected) lastZoomTrigger.focus();
   });
 
+  function normalizePatternId(id) {
+    return /^primary-colors-(yellow|green|red|blue)$/.test(String(id || '')) ? 'primary-colors' : id;
+  }
   function loadState() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      return { pieces: Array.isArray(saved.pieces) ? saved.pieces : [], wishlist: Array.isArray(saved.wishlist) ? saved.wishlist : [] };
+      return {
+        pieces: Array.isArray(saved.pieces) ? saved.pieces.map(piece => ({ ...piece, patternId: normalizePatternId(piece.patternId) })) : [],
+        wishlist: Array.isArray(saved.wishlist) ? saved.wishlist : []
+      };
     } catch { return { pieces: [], wishlist: [] }; }
   }
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -102,6 +108,12 @@
     $('#tag-filters').querySelectorAll('[data-tag]').forEach(button => button.addEventListener('click', () => {
       activeTag = activeTag === button.dataset.tag ? '' : button.dataset.tag; updateTagFilters(); render();
     }));
+  }
+
+  function updatePatternJump() {
+    const select = $('#pattern-jump');
+    const options = CATALOG.slice().sort((a,b) => a.name.localeCompare(b.name)).map(pattern => `<option value="${escapeHtml(pattern.id)}">${escapeHtml(pattern.name)}</option>`).join('');
+    select.innerHTML = '<option value="">Choose a pattern</option>' + options;
   }
 
   function visiblePatterns() {
@@ -152,7 +164,7 @@
 
   function openPatternDetails(patternId) {
     const pattern = CATALOG.find(item => item.id === patternId);
-    const record = CATALOG_DETAILS[patternId] || {};
+    const record = CATALOG_DETAILS[patternId] || (patternId === 'primary-colors' ? { ...CATALOG_DETAILS['primary-colors-yellow'], accession: '' } : {});
     if (!pattern) return;
     const family = familyName(pattern.name).toLowerCase();
     const related = CATALOG.filter(item => item.id !== patternId && familyName(item.name).toLowerCase() === family);
@@ -286,6 +298,11 @@
     render();
     $('.catalog-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
+  $('#pattern-jump').addEventListener('change', event => {
+    const patternId = event.currentTarget.value;
+    event.currentTarget.value = '';
+    if (patternId) openPatternDetails(patternId);
+  });
   $('#search-input').addEventListener('input', render); $('#view-filter').addEventListener('change', render); $('#sort-select').addEventListener('change', render);
   $('#clear-filters').addEventListener('click', () => { $('#search-input').value = ''; $('#view-filter').value = 'all'; activeTag = ''; updateTagFilters(); render(); });
   document.addEventListener('keydown', event => { if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#search-input').focus(); } });
@@ -300,13 +317,13 @@
       const data = JSON.parse(await file.text());
       if (!Array.isArray(data.pieces) || !Array.isArray(data.wishlist)) throw new Error('Backup file format not recognized');
       if (!confirm('Import this backup and replace the collection currently saved in this browser?')) { event.target.value = ''; return; }
-      state.pieces.splice(0, state.pieces.length, ...data.pieces.filter(piece => CATALOG.some(pattern => pattern.id === piece.patternId)));
+      state.pieces.splice(0, state.pieces.length, ...data.pieces.map(piece => ({ ...piece, patternId: normalizePatternId(piece.patternId) })).filter(piece => CATALOG.some(pattern => pattern.id === piece.patternId)));
       state.wishlist.splice(0, state.wishlist.length, ...data.wishlist.filter(id => CATALOG.some(pattern => pattern.id === id)));
       saveState(); render(); showToast('Backup imported');
     } catch { showToast('Could not read that backup file'); }
     event.target.value = '';
   });
 
-  updateTagFilters(); render();
+  updatePatternJump(); updateTagFilters(); render();
 })();
 
