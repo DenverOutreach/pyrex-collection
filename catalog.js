@@ -1,7 +1,6 @@
 // Catalog index from the Corning Museum of Glass Pyrex Pattern Library.
 // Reference images remain hosted by the Museum and link back to their catalog record.
-const CATALOG_ROWS = `
-Primary Colors|primary-colors|1945 to 1949|primary colors,yellow,green,red,blue|patterns/RS2010_4_533A_500x.JPG.jpeg
+const CATALOG_ROWS = `Primary Colors|primary-colors|1945 to 1949|primary colors,yellow,green,red,blue|patterns/RS2010_4_533A_500x.JPG.jpeg
 Amoeba|amoeba||amoeba,flowers,brown and white flowers,brown|HFP.024_Amoeba.jpg
 Eyes|eyes|1950 to 1959|eye,eyes,turquoise,diamond|patterns/98.4.199_dtl_RGB-apd.jpeg
 Desert Dawn (Pink)|desert-dawn-pink|1955 to 1956|pink,specks,speckled,desert|patterns/2010.4.1050_dtl_RGB-apd.jpeg
@@ -57,18 +56,15 @@ Gourmet (Gold)|gourmet-gold|1961|gourmet casserole,gourmet,gold on white,gold|pa
 Gourmet (Black)|gourmet-black|1961|gourmet,gourmet casserole,gourmet black,black on white|patterns/2010.4.963_dtl_RGB-apd.jpeg
 Empire Scroll casserole or Vines|empire-scroll-casserole-or-vines|1961|empire scroll,vines,scroll,gold|patterns/2010.4.608_dtl_RGB-apd.jpeg
 Royal|royal|1961|royal,decorated lid,blue,rose window|patterns/2010.4.438_dtl_RGB-apd.jpeg
-Bride's Casserole|brides-casserole|1961|bride's casserole,bride,light green,green|patterns/2010.4.962_dtl_RGB-apd.jpeg
-`;
+Bride's Casserole|brides-casserole|1961|bride's casserole,bride,light green,green|patterns/2010.4.962_dtl_RGB-apd.jpeg`;
 
 const CATALOG = CATALOG_ROWS.trim().split('\n').map((line, index) => {
   const [name, slug, years, tagText, imagePath] = line.split('|');
   return { id: slug, name, slug, years, tags: tagText ? tagText.split(',') : [], image: `https://pyrex.cmog.org/sites/pyrex.cmog.org/files/${imagePath}`, source: `https://pyrex.cmog.org/pattern-library/${slug}`, year: Number((years.match(/\d{4}/) || [0])[0]), index };
 });
 
-const CATALOG_EXTRA_ROWS = `
-Blue Wheat or Hostess Casserole|blue-wheat-or-hostess-casserole|1961|blue wheat,hostess casserole,wheat,light blue|patterns/2010.4.1022_dtl_RGB-apd.jpeg
-Sandalwood (Brown on White)|sandalwood-brown-white|1961 to 1962|leaves,vine,ivy,berries|patterns/RS2010_4_1243B_500x.JPG.jpeg
-Sandalwood|sandalwood|1961 to 1962|leaves,vine,white,tan|patterns/2010.4.1243A_dtl_RGB-apd.jpeg
+const CATALOG_EXTRA_ROWS = `Blue Wheat or Hostess Casserole|blue-wheat-or-hostess-casserole|1961|blue wheat,hostess casserole,wheat,light blue|patterns/2010.4.1022_dtl_RGB-apd.jpeg
+Sandalwood|sandalwood|1961 to 1962|leaves,vine,white,tan,sandalwood (brown on white)|patterns/2010.4.1243A_dtl_RGB-apd.jpeg
 Golden Pine|golden-pine|1961|pine,pinecone,gold,acorns|patterns/2010.4.970_dtl_RGB-apd.jpeg
 Deluxe Buffet or Golden Poinsettias|deluxe-buffet-or-golden-poinsettias|1961|golden poinsettias,poinsettias,gold,flowers|patterns/2010.4.1516_dtl_RGB-apd.jpeg
 Zodiac|zodiac|1961|zodiac casserole,zodiac,gold,forest green green|patterns/2010.4.566_dtl_RGB-apd.jpeg
@@ -79,12 +75,7 @@ Medallion Casserole|medallion-casserole|1962 to 1963|medallion casserole,medalli
 Golden Classic Casserole|golden-classic-casserole|1962 to 1963|golden classic casserole,golden,gold on yellow,light yellow|patterns/2010.4.1514_dtl_RGB-apd.jpeg
 Early American (Gold on Brown)|early-american-gold-brown|1962 to 1971|eagle,eary american,early canadian,weathervane|patterns/RS2010_4_280_500x.JPG.jpeg
 Sage Scroll|sage-scroll|1962|sage,sage scroll,green scroll,golden scroll casserole|patterns/2010.4.427_dtl_RGB-apd.jpeg
-Town and Country|town-and-country|1963 to 1967|orange,white,star,brown|patterns/2010.4.1313_dtl_RGB-apd.jpeg
-Town And Country (Orange on White)|town-and-country-orange-white|1963 to 1967|white,harvest,gold,star|patterns/RS2010_4_1316B_dtl_500x.jpeg
-Town And Country (Brown on White)|town-and-country-brown-white|1963 to 1967|white,brown,flowers|patterns/RS2010_4_1316A_dtl_500x.jpeg
-Town And Country (Brown on White variation)|town-and-country-brown-white-variation|1963 to 1967|white,star,abstract,brown|patterns/RS2010_4_1311A_dtl_500x.jpeg
-Town And Country (Brown on Yellow Variation)|town-and-country-brown-yellow-variation|1963 to 1967|yellow,star,abstract,town and country|patterns/RS2010_4_1311B_dtl_500x.jpeg
-Town And Country (Brown on Orange Variation)|town-and-country-brown-orange-variation|1963 to 1967|harvest,gold,star,lines|patterns/RS2010_4_1312C_dtl_500x.jpeg
+Town and Country|town-and-country|1963 to 1967|orange,white,star,brown,town and country (orange on white),town and country (brown on white),town and country (brown on white variation),town and country (brown on yellow variation),town and country (brown on orange variation)|patterns/2010.4.1313_dtl_RGB-apd.jpeg
 Golden Honeysuckle|golden-honeysuckle|1963 to 1965|golden honeysuckle,golden,gold,honeysuckle|patterns/2010.4.1345_dtl_RGB-apd.jpeg
 Blue Tulip|blue-tulip|1964 to 1965|blue tulip,blue,tulip,floral|patterns/2010.4.448_dtl_RGB-apd.jpeg
 Ivy|ivy|1964|ivy,chip n' dip,green ivy,vines|patterns/2010.4.598c_dtl_RGB-apd.jpeg
@@ -116,14 +107,12 @@ Saxony|saxony|1967 to 1968|blue,bouquet,chickens,roosters|patterns/2010.4.619_dt
 Federal Eagle|federal-eagle|1967 to 1968|eagle,arrow,diamond,white|patterns/2010.4.290A_dtl_RGB-apd.jpeg
 Golden Wreath|golden-wreath|1967 to 1968|golden wreath,golden,gold,wreath|patterns/2010.4.1511_dtl_RGB-apd.jpeg
 Blue Doily|blue-doily|1968 to 1969|blue doily,blue on white,white flowers,blue & white|patterns/2010.4.617_dtl_RGB-apd.jpeg
-Daisy|daisy|1968 to 1973|daisy,daisies,flowers,orange|patterns/2010.4.311A_dtl_RGB-apd.jpeg
+Daisy|daisy|1968 to 1973|daisy,daisies,flowers,orange,daisy (promotional pattern)|patterns/2010.4.311A_dtl_RGB-apd.jpeg
 Nouveau Floral|nouveau-floral|1968 to 1969|brown,white,flowers,scroll|patterns/2010.4.607_dtl_RGB-apd.jpeg
 Golden Garland|golden-garland|1969 to 1970|golden garland,brown,flower,gold|patterns/2010.4.616_dtl_RGB-apd.jpeg
-Horizon Blue (Lid Design)|horizon-blue-lid-design|1969 to 1972||patterns/2010.4.1249_dtl_RGB-apd.jpeg
 Golden Rosette|golden-rosette|1969 to 1970|tan,brown,flower,rosette|patterns/2010.4.606_dtl_RGB-apd.jpeg
-Daisy (Promotional Pattern)|daisy-promotional-pattern|1969 to 1970|daisy,flower,sunflower,yellow|patterns/2010.4.315_dtl_RGB-apd.jpeg
 Dots (Green)|dots-green|1969 to 1973|dots,green,green dots,green on white|patterns/2010.4.1214_view2_dtl_RGB.jpeg
-Horizon Blue|horizon-blue|1969 to 1972|blue,flowers,white,leaves|patterns/2010.4.1248C_dtl_RGB-apd.jpeg
+Horizon Blue|horizon-blue|1969 to 1972|blue,flowers,white,leaves,horizon blue (lid design)|patterns/2010.4.1248C_dtl_RGB-apd.jpeg
 Dots (Blue)|dots-blue|1969 to 1973|blue,white,dots,circles|patterns/2010.4.1214B_dtl_RGB-apd.jpeg
 Dots (Yellow)|dots-yellow|1969 to 1973|dots,yellow,circles,white|patterns/RS2010_4_1214C_dtl_500x.jpeg
 Celtic Floral or Hearts Scroll|celtic-floral-or-hearts-scroll|1969 to 1970|red,snowflake,heart,casserole|patterns/2010.4.957_dtl_RGB-apd.jpeg
@@ -133,26 +122,20 @@ Spirograph|spirograph|1969 to 1970|green,yellow,blue,flower|patterns/2010.4.620_
 Willow or Blue Floral|willow-or-blue-floral|1970|blue on white,light blue flowers,navy leaves,willow|patterns/2010.4.476_dtl1_RGB-apd.jpeg
 Midnight Bloom or Floral|midnight-bloom-or-floral|1970 to 1971|black,blue,berries,hearts|patterns/2010.4.433_dtl1_RGB-apd.jpeg
 Floral Bubbles|floral-bubbles|1970|floral bubbles,flowers,floral,3-D|patterns/2010.4.1517_dtl_RGB-apd.jpeg
-Friendship (Orange with Clear Patterned Lid)|friendship-orange-clear-patterned-lid|1971 to 1974|friendship,decorated lid,folk art,pensylvania dutch|patterns/2010.4.383_crop_RGB-apd.jpeg
 Wicker or Basket Weave|wicker-or-basket-weave|1971|green,white,wicker,weave|patterns/2010.4.1507_dtl_RGB-apd.jpeg
 Arches or Designs Mixer Set|arches-or-designs-mixer-set|1971|arches,orange and brown,gold,orange|patterns/2010.4.1252A_dtl_RGB-apd.jpeg
 Green Salad or Green Dot-Squares|green-salad-or-green-dot-squares|1971 to 1972|square,dots,circles,green|patterns/2010.4.419_dtl_RGB-apd.jpeg
-Friendship|friendship|1971 to 1974|birds,flower,yellow,red|patterns/2010.4.386_dtl1_RGB-apd.jpeg
+Friendship|friendship|1971 to 1974|birds,flower,yellow,red,friendship (orange with clear patterned lid),friendship (variation),friendship (lid variation),friendship (red with clear patterned lid)|patterns/2010.4.386_dtl1_RGB-apd.jpeg
 Kim Chee|kim-chee|1971 to 1972|yellow,brown,flowers,tan|patterns/2010.4.954_dtl_RGB-apd.jpeg
 Moon Deco|moon-deco|1971 to 1972|black,red,circles,dots|patterns/2010.4.966_dtl_RGB-apd.jpeg
 Navajo|navajo|1971 to 1972|embroidery,blue brown and white,stitches,brown|patterns/2010.4.435_dtl_RGB-apd.jpeg
 Orange Fiesta|orange-fiesta|1971|fruit,orange,yellow,white|patterns/2010.4.953_dtl_RGB-apd.jpeg
 Crazy Quilt|crazy-quilt|1971 to 1972|circles,squares,green,blue|patterns/2010.4.958_dtl_RGB-apd.jpeg
 Seville|seville|1971 to 1972|white lid,asian style pattern,flowers,yellow|patterns/2010.4.624_dtl_RGB-apd.jpeg
-Friendship (Variation)|friendship-variation|1971 to 1974|friendship,orange,flowers,red birds|patterns/RS2010_4_390_500x.JPG.jpeg
-Friendship (Lid Variation)|friendship-lid-variation|1971 to 1974|decorated lid,folk art,pensylvania dutch,birds|patterns/RS2010_4_1596_500x.JPG.jpeg
-Friendship (Red with Clear Patterned Lid)|friendship-red-clear-patterned-lid|1971 to 1974|friendship,folk art,birds,flowers|patterns/2010.4.388_crop_RGB-apd.jpeg
-Spring Blossom Green|spring-blossom-green|1972 to 1979|spring blossom green,spring blossom green 1,white on green,avocado|patterns/2010.4.348_dtl_RGB-apd.jpeg
-Spring Blossom Green I (Green on White)|spring-blossom-green-i-green-white|1972 to 1979|spring blossom green,spring blossom green 1,green on white,avocado|patterns/RS2010_4_360_ab_500x.JPG.jpeg
-Snowflake Blue|snowflake-blue|1972 to 1975|snowflake,garland,snowflakes,snowflake drops|patterns/2010.4.403C_dtl_RGB-apd.jpeg
-Snowflake Blue (Blue on White)|snowflake-blue-blue-white|1972 to 1975|garland,snowflake,snowflakes,snowflake drops|patterns/RS2010_4_404A_500x.JPG.jpeg
+Spring Blossom Green|spring-blossom-green|1972 to 1979|spring blossom green,spring blossom green 1,white on green,avocado,spring blossom green i (green on white)|patterns/2010.4.348_dtl_RGB-apd.jpeg
+Snowflake Blue|snowflake-blue|1972 to 1975|snowflake,garland,snowflakes,snowflake drops,snowflake blue (blue on white)|patterns/2010.4.403C_dtl_RGB-apd.jpeg
 Old Town Blue|old-town-blue|1972 to 1982|old town blue,blue on white,navy blue,floral|patterns/RS2010_4_489_500x.JPG.jpeg
-Butterfly Gold|butterfly-gold|1972 to 1981|flower,yellow,gold,leaves|patterns/2010.4.296B_dtl1_RGB-apd.jpeg
+Butterfly Gold|butterfly-gold|1972 to 1981|flower,yellow,gold,leaves,butterfly gold 2|patterns/2010.4.296B_dtl1_RGB-apd.jpeg
 Raffia or Brown Onion|raffia-or-brown-onion|1973|raffia,brown onion,dark brown,light brown|patterns/2010.4.605_dtl_RGB-apd.jpeg
 Espa�ol or Ocean Filigree|espa%C3%B1ol-or-ocean-filigree|1973|light green,blue,scrolls,ocean filigree|patterns/2010.4.621_dtl_RGB-apd.jpeg
 Vintage or Vintage Grapes|vintage-or-vintage-grapes|1973|vintage,vintage grapes,grapes,vines|patterns/2010.4.959_dtl_RGB-apd.jpeg
@@ -170,16 +153,13 @@ Spices (from the Designer Collection)|spices-designer-collection|1978|spices,des
 Wheat (from the Designer Collection)|wheat-designer-collection|1978|wheat,designer collection,harvest,fall|patterns/2010.4.461_dtl_RGB-apd.jpeg
 Spring Blossom Green 2|spring-blossom-green-2|1979 to 1981|spring blossom green,spring blossom green 2,flowers,blooms|patterns/2010.4.345C_dtl_RGB-apd.jpeg
 Autumn Harvest|autumn-harvest|1979 to 1986|wheat,brown,silhouette,tan|patterns/2010.4.460C_dtl_RGB-apd.jpeg
-Butterfly Gold 2|butterfly-gold-2|1979 to 1981|butterfly,flower,yellow,orange|patterns/2010.4.310A_dtl_RGB-apd.jpeg
 Stack N' Snack or Speckled Lines|stack-n-snack-or-speckled-lines|1980 to 1983|stack n' snack,speckled,speckled lines,speckle|patterns/2010.4.1545a_dtl_RGB-apd.jpeg
 Sprig or Trailing Flowers (from the Hospitality Collection)|sprig-or-trailing-flowers-hospitality-collection|1980|trailing flowers,sprig,floral sprays,sprays|patterns/2010.4.551_dtl_RGB-apd.jpeg
 Trailing Flowers or Sprig (from the Hospitality Collection)|trailing-flowers-or-sprig-hospitality-collection|1980|trailing flowers,sprig,hospitality collection,cream|patterns/2010.4.550_dtl_RGB-apd.jpeg
 Garden Medley|garden-medley|1980 to 1981|garden medley,bouquet,garden,spring|patterns/2010.4.618_dtl_RGB-apd.jpeg
 Forest Fancies|forest-fancies|1981 to 1986|mushroom,toadstool,grass,specks|patterns/2010.4.378C_dtl_RGB-apd.jpeg
 Shenandoah|shenandoah|1981 to 1986|flower,green,leaves,daisy|patterns/2010.4.1285C_dtl_RGB-apd.jpeg
-Colonial Mist (Blue on White)|colonial-mist-blue-white|1983 to 1986|colonial mist,flowers,sprig,spray|patterns/RS2010_4_1333C_500x.JPG.jpeg
-Colonial Mist|colonial-mist|1983 to 1986|flowers,blue,daisy,light blue|patterns/2010.4.1335A_dtl_RGB-apd.jpeg
-`;
+Colonial Mist|colonial-mist|1983 to 1986|flowers,blue,daisy,light blue,colonial mist (blue on white)|patterns/2010.4.1335A_dtl_RGB-apd.jpeg`;
 
 for (const [index, line] of CATALOG_EXTRA_ROWS.trim().split('\n').entries()) {
   const [name, slug, years, tagText, imagePath] = line.split('|');
