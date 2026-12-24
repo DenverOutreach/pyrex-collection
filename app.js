@@ -306,20 +306,6 @@
     event.target.value = '';
   });
 
-  const textScaleSteps = [1, 1.15, 1.3];
-  const textScaleLabels = ["Standard", "Large", "Larger"];
-  let textScaleIndex = Math.min(textScaleSteps.length - 1, Math.max(0, Number(localStorage.getItem('pyrex-text-size-index') || 0)));
-  function applyTextScale() {
-    document.documentElement.style.setProperty('--accessible-text-scale', textScaleSteps[textScaleIndex]);
-    $('#text-size-status').textContent = textScaleLabels[textScaleIndex];
-    $('#text-smaller').disabled = textScaleIndex === 0;
-    $('#text-larger').disabled = textScaleIndex === textScaleSteps.length - 1;
-    localStorage.setItem('pyrex-text-size-index', String(textScaleIndex));
-  }
-  $('#text-smaller').addEventListener('click', () => { textScaleIndex = Math.max(0, textScaleIndex - 1); applyTextScale(); });
-  $('#text-larger').addEventListener('click', () => { textScaleIndex = Math.min(textScaleSteps.length - 1, textScaleIndex + 1); applyTextScale(); });
-  applyTextScale();
-
   updateTagFilters(); render();
 })();
 
