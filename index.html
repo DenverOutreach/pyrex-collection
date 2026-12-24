@@ -39,6 +39,7 @@
     <section class="catalog-section">
       <div class="section-heading"><div><p class="eyebrow">All the patterns</p><h2>Browse the patterns</h2><p class="image-tap-hint">Tap any image to see it larger.</p></div><a class="source-link" href="https://pyrex.cmog.org/pattern-library" target="_blank" rel="noopener">Browse the Corning Museum catalog <span>↗</span></a></div>
       <div class="controls">
+        <select id="pattern-jump" aria-label="Choose a pattern"><option value="">Choose a pattern</option></select>
         <label class="search-box"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m15.5 15.5 4.2 4.2"></path></svg><input id="search-input" type="search" placeholder="Search patterns, colors, motifs." autocomplete="off"><kbd>/</kbd></label>
         <select id="view-filter" aria-label="Filter patterns"><option value="all">All patterns</option><option value="owned">In my collection</option><option value="wishlist">Wish list</option><option value="unowned">Not collected</option></select>
         <select id="sort-select" aria-label="Sort patterns"><option value="name">Name A-Z</option><option value="year">Year introduced</option><option value="owned">Collection first</option></select>
@@ -69,11 +70,11 @@
     <div class="dialog-actions"><button type="button" class="danger-button" id="delete-piece" hidden>Remove piece</button><span></span><button type="button" class="quiet-button" id="cancel-dialog">Cancel</button><button type="submit" class="primary-button" id="save-piece-button">Add piece</button></div>
   </form></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="catalog.js"></script>
+  <script src="catalog.js?v=2"></script>
   <script src="catalog-details.js?v=11"></script>
-  <script src="catalog-galleries.js?v=2"></script>
+  <script src="catalog-galleries.js?v=3"></script>
   <script src="catalog-object-names.js?v=2"></script>
-  <script src="app-accessible.js?v=1"></script>
+  <script src="app-accessible.js?v=2"></script>
 </body>
 </html>
 
