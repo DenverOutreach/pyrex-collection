@@ -492,3 +492,14 @@ body { color: #18343b; }
 /* Fixed larger text preference requested for the collection app. */
 :root { --accessible-text-scale: 1.3; }
 .accessibility-toolbar { display:none !important; }
+
+/* Show a readable piece count in place of the pattern card keyword chips. */
+.card-piece-count {
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  color:#18343b;
+  font-size:calc(16px * var(--accessible-text-scale));
+  font-weight:700;
+  line-height:1.4;
+}
