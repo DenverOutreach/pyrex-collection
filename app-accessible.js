@@ -120,9 +120,15 @@
     const counts = new Map();
     CATALOG.forEach(pattern => pattern.tags.forEach(tag => counts.set(tag.toLowerCase(), (counts.get(tag.toLowerCase()) || 0) + 1)));
     const popular = [...counts].filter(([, count]) => count > 2).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 11).map(([tag]) => tag);
-    $('#tag-filters').innerHTML = popular.map(tag => `<button class="tag-chip ${activeTag === tag ? 'active' : ''}" data-tag="${escapeHtml(tag)}">${escapeHtml(tag)}</button>`).join('');
+    $('#tag-filters').innerHTML = popular.map(tag => {
+      const selected = activeTag === tag;
+      return `<button type="button" class="tag-chip ${selected ? 'active' : ''}" data-tag="${escapeHtml(tag)}" aria-pressed="${selected}" title="${selected ? 'Tap again to clear this color filter' : `Filter by ${escapeHtml(tag)}`}"</button>`;
+    }).join('');
     $('#tag-filters').querySelectorAll('[data-tag]').forEach(button => button.addEventListener('click', () => {
-      activeTag = activeTag === button.dataset.tag ? '' : button.dataset.tag; updateTagFilters(); render();
+      const selectedTag = button.dataset.tag;
+      activeTag = activeTag === selectedTag ? '' : selectedTag;
+      updateTagFilters();
+      render();
     }));
   }
 
