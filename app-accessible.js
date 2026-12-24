@@ -116,9 +116,17 @@
     });
   }
 
+  function normalizeTag(tag) {
+    const normalized = String(tag || '').trim().toLowerCase();
+    return normalized === 'flower' ? 'flowers' : normalized;
+  }
+
   function updateTagFilters() {
     const counts = new Map();
-    CATALOG.forEach(pattern => pattern.tags.forEach(tag => counts.set(tag.toLowerCase(), (counts.get(tag.toLowerCase()) || 0) + 1)));
+    CATALOG.forEach(pattern => pattern.tags.forEach(tag => {
+      const normalized = normalizeTag(tag);
+      counts.set(normalized, (counts.get(normalized) || 0) + 1);
+    }));
     const popular = [...counts].filter(([, count]) => count > 2).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 11).map(([tag]) => tag);
     $('#tag-filters').innerHTML = popular.map(tag => {
       const selected = activeTag === tag;
@@ -146,7 +154,7 @@
       const objectNames = (CATALOG_GALLERIES.patterns[pattern.id] || []).map(id => CATALOG_OBJECT_NAMES[id] || "");
       const searchable = [pattern.name, pattern.years, ...pattern.tags, ...objectNames, ...patternPieces.flatMap(piece => [piece.name, piece.type, piece.notes])].join(" ").toLowerCase();
       if (query && !searchable.includes(query)) return false;
-      if (activeTag && !pattern.tags.some(tag => tag.toLowerCase() === activeTag)) return false;
+      if (activeTag && !pattern.tags.some(tag => normalizeTag(tag) === activeTag)) return false;
       if (filter === 'owned' && !patternPieces.length) return false;
       if (filter === 'wishlist' && !objectIdsFor(pattern.id).some(id => isObjectWishlisted(id))) return false;
       if (filter === 'unowned' && patternPieces.length) return false;
