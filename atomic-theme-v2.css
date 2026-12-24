@@ -515,3 +515,26 @@ body { color: #18343b; }
     box-sizing: border-box;
   }
 }
+
+/* Larger, easier-to-use pattern navigation controls. */
+#pattern-jump {
+  min-height: 64px;
+  font-size: calc(20px * var(--accessible-text-scale));
+  font-weight: 700;
+}
+.search-box {
+  min-height: 64px;
+}
+.search-box input {
+  font-size: calc(20px * var(--accessible-text-scale));
+}
+@media (max-width: 650px) {
+  .controls #pattern-jump,
+  .controls .search-box {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
