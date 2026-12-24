@@ -503,3 +503,15 @@ body { color: #18343b; }
   font-weight:700;
   line-height:1.4;
 }
+
+/* Keep the pattern picker inside the mobile content column. */
+@media (max-width: 650px) {
+  .catalog-section, .controls { min-width: 0; }
+  .controls #pattern-jump {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
