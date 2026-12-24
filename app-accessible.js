@@ -12,6 +12,7 @@
   let lastZoomTrigger = null;
   let viewerFallbackSrc = '';
   let activeTag = '';
+  let activeView = 'all';
   let toastTimer;
   let pendingPhoto = '';
 
@@ -96,7 +97,7 @@
     $('#stat-pieces').textContent = state.pieces.length;
     $('#stat-wishlist').textContent = countWishlistedObjects();
     document.querySelectorAll('[data-summary-filter]').forEach(button => {
-      button.setAttribute('aria-pressed', String($('#view-filter').value === button.dataset.summaryFilter));
+      button.setAttribute('aria-pressed', String(activeView === button.dataset.summaryFilter));
     });
   }
 
@@ -118,8 +119,7 @@
 
   function visiblePatterns() {
     const query = $('#search-input').value.trim().toLowerCase();
-    const filter = $('#view-filter').value;
-    const sort = $('#sort-select').value;
+    const filter = activeView;
     let list = CATALOG.filter(pattern => {
       const patternPieces = piecesFor(pattern.id);
       const objectNames = (CATALOG_GALLERIES.patterns[pattern.id] || []).map(id => CATALOG_OBJECT_NAMES[id] || "");
@@ -131,9 +131,7 @@
       if (filter === 'unowned' && patternPieces.length) return false;
       return true;
     });
-    if (sort === 'year') list.sort((a,b) => (a.year || 9999) - (b.year || 9999) || a.name.localeCompare(b.name));
-    else if (sort === 'owned') list.sort((a,b) => Number(isOwned(b.id)) - Number(isOwned(a.id)) || a.name.localeCompare(b.name));
-    else list.sort((a,b) => a.name.localeCompare(b.name));
+    list.sort((a,b) => a.name.localeCompare(b.name));
     return list;
   }
 
@@ -175,7 +173,7 @@
     const tags = [...new Set([...(record.tags || '').split(',').map(tag => tag.trim()), ...pattern.tags])].filter(Boolean);
     const galleryIds = CATALOG_GALLERIES.patterns[pattern.id] || [];
     const allMuseumObjects = galleryIds.map(id => ({ id, name: CATALOG_OBJECT_NAMES[id] || 'Pyrex piece', image: CATALOG_GALLERIES.objects[id] })).filter(item => item.image);
-    const itemFilter = $('#view-filter').value;
+    const itemFilter = activeView;
     const museumObjects = allMuseumObjects.filter(item => {
       if (itemFilter === 'owned') return isObjectOwned(item.id);
       if (itemFilter === 'wishlist') return isObjectWishlisted(item.id);
@@ -293,8 +291,7 @@
   });
   $('#close-dialog').addEventListener('click', () => dialog.close()); $('#cancel-dialog').addEventListener('click', () => dialog.close());
   document.querySelectorAll('[data-summary-filter]').forEach(button => button.addEventListener('click', () => {
-    const filter = $('#view-filter');
-    filter.value = filter.value === button.dataset.summaryFilter ? 'all' : button.dataset.summaryFilter;
+    activeView = activeView === button.dataset.summaryFilter ? 'all' : button.dataset.summaryFilter;
     render();
     $('.catalog-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
@@ -303,8 +300,8 @@
     event.currentTarget.value = '';
     if (patternId) openPatternDetails(patternId);
   });
-  $('#search-input').addEventListener('input', render); $('#view-filter').addEventListener('change', render); $('#sort-select').addEventListener('change', render);
-  $('#clear-filters').addEventListener('click', () => { $('#search-input').value = ''; $('#view-filter').value = 'all'; activeTag = ''; updateTagFilters(); render(); });
+  $('#search-input').addEventListener('input', render);
+  $('#clear-filters').addEventListener('click', () => { $('#search-input').value = ''; activeView = 'all'; activeTag = ''; updateTagFilters(); render(); });
   document.addEventListener('keydown', event => { if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#search-input').focus(); } });
 
   $('#export-button').addEventListener('click', () => {
