@@ -122,7 +122,7 @@
     const popular = [...counts].filter(([, count]) => count > 2).sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 11).map(([tag]) => tag);
     $('#tag-filters').innerHTML = popular.map(tag => {
       const selected = activeTag === tag;
-      return `<button type="button" class="tag-chip ${selected ? 'active' : ''}" data-tag="${escapeHtml(tag)}" aria-pressed="${selected}" title="${selected ? 'Tap again to clear this color filter' : `Filter by ${escapeHtml(tag)}`}"</button>`;
+      return `<button type="button" class="tag-chip ${selected ? 'active' : ''}" data-tag="${escapeHtml(tag)}" aria-pressed="${selected}" title="${selected ? 'Tap again to clear this color filter' : `Filter by ${escapeHtml(tag)}`}">${escapeHtml(tag)}</button>`;
     }).join('');
     $('#tag-filters').querySelectorAll('[data-tag]').forEach(button => button.addEventListener('click', () => {
       const selectedTag = button.dataset.tag;
