@@ -64,6 +64,21 @@
     if (lastZoomTrigger?.isConnected) lastZoomTrigger.focus();
   });
 
+  let imageSwipeStart = null;
+  imageViewer.addEventListener('touchstart', event => {
+    const touch = event.changedTouches[0];
+    imageSwipeStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+  imageViewer.addEventListener('touchend', event => {
+    if (!imageSwipeStart) return;
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - imageSwipeStart.x;
+    const deltaY = touch.clientY - imageSwipeStart.y;
+    imageSwipeStart = null;
+    if (deltaY > 90 && deltaY > Math.abs(deltaX) * 1.25) imageViewer.close();
+  }, { passive: true });
+  imageViewer.addEventListener('touchcancel', () => { imageSwipeStart = null; }, { passive: true });
+
   function normalizePatternId(id) {
     return /^primary-colors-(yellow|green|red|blue)$/.test(String(id || '')) ? 'primary-colors' : id;
   }
