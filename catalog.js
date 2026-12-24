@@ -1,11 +1,8 @@
 // Catalog index from the Corning Museum of Glass Pyrex Pattern Library.
 // Reference images remain hosted by the Museum and link back to their catalog record.
 const CATALOG_ROWS = `
+Primary Colors|primary-colors|1945 to 1949|primary colors,yellow,green,red,blue|patterns/RS2010_4_533A_500x.JPG.jpeg
 Amoeba|amoeba||amoeba,flowers,brown and white flowers,brown|HFP.024_Amoeba.jpg
-Primary Colors (Yellow)|primary-colors-yellow|1945 to 1949|primary colors,yellow,yellow on white|patterns/RS2010_4_533A_500x.JPG.jpeg
-Primary Colors (Green)|primary-colors-green|1945 to 1949|primary colors,green|patterns/RS2010_4_533B_500x.JPG.jpeg
-Primary Colors (Red)|primary-colors-red|1945 to 1949|primary colors,red|patterns/RS2010_4_533C_500x.JPG.jpeg
-Primary Colors (Blue)|primary-colors-blue|1945 to 1949|primary colors,blue|patterns/RS2010_4_533D_500x.JPG.jpeg
 Eyes|eyes|1950 to 1959|eye,eyes,turquoise,diamond|patterns/98.4.199_dtl_RGB-apd.jpeg
 Desert Dawn (Pink)|desert-dawn-pink|1955 to 1956|pink,specks,speckled,desert|patterns/2010.4.1050_dtl_RGB-apd.jpeg
 Desert Dawn (Yellow)|desert-dawn-yellow|1955 to 1956|tan,specks,yellow,speckled|patterns/2010.4.1044_dtl_RGB-apd.jpeg
@@ -201,4 +198,12 @@ CATALOG_VARIANT_IMAGES.forEach(([id, path]) => {
   const pattern = CATALOG.find(item => item.id === id);
   if (pattern) pattern.images = [...new Set([...(pattern.images || [pattern.image]), `https://pyrex.cmog.org/sites/pyrex.cmog.org/files/${path}`])];
 });
+
+const primaryColors = CATALOG.find(item => item.id === 'primary-colors');
+if (primaryColors) primaryColors.images = [
+  'https://pyrex.cmog.org/sites/pyrex.cmog.org/files/patterns/RS2010_4_533A_500x.JPG.jpeg',
+  'https://pyrex.cmog.org/sites/pyrex.cmog.org/files/patterns/RS2010_4_533B_500x.JPG.jpeg',
+  'https://pyrex.cmog.org/sites/pyrex.cmog.org/files/patterns/RS2010_4_533C_500x.JPG.jpeg',
+  'https://pyrex.cmog.org/sites/pyrex.cmog.org/files/patterns/RS2010_4_533D_500x.JPG.jpeg'
+];
 
