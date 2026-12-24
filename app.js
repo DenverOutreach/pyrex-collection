@@ -132,13 +132,14 @@
     $("#empty-state").hidden = list.length !== 0;
     grid.innerHTML = list.map(pattern => {
       const pieces = piecesFor(pattern.id);
-      const tags = pattern.tags.slice(0, 3).map(tag => `<span>${escapeHtml(tag)}</span>`).join("");
+      const listedPieceCount = (CATALOG_GALLERIES.patterns[pattern.id] || []).filter(id => CATALOG_GALLERIES.objects[id]).length;
+      const pieceCountLabel = listedPieceCount === 0 ? "No pieces listed" : `${listedPieceCount} ${listedPieceCount === 1 ? "piece" : "pieces"} listed`;
       const years = pattern.years || "Date not listed";
       const images = pattern.images || [pattern.image];
       return `<article class="pattern-card" data-pattern="${escapeHtml(pattern.id)}">
         <div class="card-image"><img loading="lazy" src="${escapeHtml(images[0])}" alt="${escapeHtml(pattern.name)} reference image">
           ${pieces.length ? `<span class="collection-pill">In collection · ${pieces.length}</span>` : ""}
-        </div><div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-tags">${tags}</div></div>
+        </div><div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-piece-count">${pieceCountLabel}</div></div>
         <div class="card-actions"><span class="pattern-date">${escapeHtml(years)}</span><button type="button" class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern pieces</button></div>
       </article>`;
     }).join("");
