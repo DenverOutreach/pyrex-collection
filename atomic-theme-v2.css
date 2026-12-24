@@ -538,3 +538,6 @@ body { color: #18343b; }
     box-sizing: border-box;
   }
 }
+
+/* Keep a cleared filter chip visually neutral on touch devices, where :hover can linger. */
+.tag-chip:hover:not(.active) { background:#e4edda; border-color:var(--green-dark); color:var(--green-dark); box-shadow:none; }
