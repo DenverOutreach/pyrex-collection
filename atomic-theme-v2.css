@@ -541,3 +541,43 @@ body { color: #18343b; }
 
 /* Keep a cleared filter chip visually neutral on touch devices, where :hover can linger. */
 .tag-chip:hover:not(.active) { background:#e4edda; border-color:var(--green-dark); color:var(--green-dark); box-shadow:none; }
+
+
+/* Tap a pattern card's tan text/date area to enlarge it for easier reading. */
+body.has-expanded-pattern::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 199;
+  background: rgba(20, 35, 37, .68);
+}
+.pattern-card.is-expanded {
+  position: fixed;
+  z-index: 200;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(760px, calc(100vw - 20px));
+  height: calc(100vh - max(20px, env(safe-area-inset-top) + 10px));
+  height: calc(100dvh - max(20px, env(safe-area-inset-top) + 10px));
+  max-height: 100dvh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, .35);
+}
+.pattern-card.is-expanded:hover { transform: translateX(-50%); }
+.pattern-card.is-expanded .card-image { flex: 0 0 36vh; height: 36vh; max-height: 360px; }
+.pattern-card.is-expanded .card-body { flex: 1 0 auto; padding: clamp(20px, 5vw, 42px); cursor: zoom-out; }
+.pattern-card.is-expanded .card-name { min-height: 0; font-size: calc(30px * var(--accessible-text-scale, 1)); line-height: 1.2; }
+.pattern-card.is-expanded .card-piece-count { font-size: calc(23px * var(--accessible-text-scale, 1)); line-height: 1.35; }
+.pattern-card.is-expanded .pattern-date { border-top: 2px dotted #c8b991; margin-top: 18px; padding: 16px 0 0; font-size: calc(24px * var(--accessible-text-scale, 1)); }
+.pattern-card.is-expanded .card-actions { flex: 0 0 auto; padding: 16px clamp(20px, 5vw, 42px) 22px; border-top: 0; }
+.pattern-card.is-expanded .detail-button { min-height: 64px; font-size: calc(20px * var(--accessible-text-scale, 1)); }
+.pattern-card .card-expand-area { cursor: zoom-in; }
+.pattern-card .card-expand-area:focus-visible { outline: 4px solid var(--atomic-coral); outline-offset: -5px; }
+@media(max-width: 560px) {
+  .pattern-card.is-expanded { width: calc(100vw - 16px); top: max(8px, env(safe-area-inset-top)); height: calc(100vh - max(16px, env(safe-area-inset-top) + 8px)); height: calc(100dvh - max(16px, env(safe-area-inset-top) + 8px)); }
+  .pattern-card.is-expanded .card-image { flex-basis: 34vh; height: 34vh; }
+  .pattern-card.is-expanded .card-name { font-size: calc(27px * var(--accessible-text-scale, 1)); }
+}
