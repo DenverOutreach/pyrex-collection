@@ -178,11 +178,27 @@
       return `<article class="pattern-card" data-pattern="${escapeHtml(pattern.id)}">
         <div class="card-image"><img loading="lazy" src="${escapeHtml(images[0])}" alt="${escapeHtml(pattern.name)} reference image">
           ${pieces.length ? `<span class="collection-pill">In collection · ${pieces.length}</span>` : ""}
-        </div><div class="card-body"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-piece-count">${pieceCountLabel}</div></div>
-        <div class="card-actions"><span class="pattern-date">${escapeHtml(years)}</span><button type="button" class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern pieces</button></div>
+        </div><div class="card-body card-expand-area" data-card-toggle role="button" tabindex="0" aria-expanded="false" aria-label="Expand ${escapeHtml(pattern.name)} card"><h3 class="card-name">${escapeHtml(pattern.name)}</h3><div class="card-piece-count">${pieceCountLabel}</div></div>
+        <div class="card-actions"><span class="pattern-date card-expand-area" data-card-toggle role="button" tabindex="0" aria-expanded="false" aria-label="Expand ${escapeHtml(pattern.name)} card">${escapeHtml(years)}</span><button type="button" class="detail-button" data-details="${escapeHtml(pattern.id)}">View pattern pieces</button></div>
       </article>`;
     }).join("");
     grid.querySelectorAll("[data-details]").forEach(button => button.addEventListener("click", () => openPatternDetails(button.dataset.details)));
+    grid.querySelectorAll("[data-card-toggle]").forEach(area => {
+      const card = area.closest(".pattern-card");
+      const toggle = () => {
+        const expanded = !card.classList.contains("is-expanded");
+        card.classList.toggle("is-expanded", expanded);
+        document.body.classList.toggle("has-expanded-pattern", expanded);
+        card.querySelectorAll("[data-card-toggle]").forEach(target => {
+          target.setAttribute("aria-expanded", String(expanded));
+          target.setAttribute("aria-label", `${expanded ? "Return" : "Expand"} ${card.querySelector(".card-name").textContent} card`);
+        });
+      };
+      area.addEventListener("click", toggle);
+      area.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggle(); }
+      });
+    });
     prepareImageZoomTargets(grid);
   }
   function familyName(name) {
@@ -331,7 +347,20 @@
   });
   $('#search-input').addEventListener('input', render);
   $('#clear-filters').addEventListener('click', () => { $('#search-input').value = ''; activeView = 'all'; activeTag = ''; updateTagFilters(); render(); });
-  document.addEventListener('keydown', event => { if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#search-input').focus(); } });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      const expanded = document.querySelector('.pattern-card.is-expanded');
+      if (expanded) {
+        expanded.classList.remove('is-expanded');
+        document.body.classList.remove('has-expanded-pattern');
+        expanded.querySelectorAll('[data-card-toggle]').forEach(target => {
+          target.setAttribute('aria-expanded', 'false');
+          target.setAttribute('aria-label', `Expand ${expanded.querySelector('.card-name').textContent} card`);
+        });
+      }
+    }
+    if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#search-input').focus(); }
+  });
 
   $('#export-button').addEventListener('click', () => {
     const blob = new Blob([JSON.stringify({ version: 1, exportedAt: new Date().toISOString(), pieces: state.pieces, wishlist: state.wishlist }, null, 2)], { type: 'application/json' });
