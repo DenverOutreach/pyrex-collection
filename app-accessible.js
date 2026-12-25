@@ -183,24 +183,53 @@
       </article>`;
     }).join("");
     grid.querySelectorAll("[data-details]").forEach(button => button.addEventListener("click", () => openPatternDetails(button.dataset.details)));
-    grid.querySelectorAll("[data-card-toggle]").forEach(area => {
-      const card = area.closest(".pattern-card");
-      const toggle = () => {
-        const expanded = !card.classList.contains("is-expanded");
-        card.classList.toggle("is-expanded", expanded);
-        document.body.classList.toggle("has-expanded-pattern", expanded);
-        card.querySelectorAll("[data-card-toggle]").forEach(target => {
-          target.setAttribute("aria-expanded", String(expanded));
-          target.setAttribute("aria-label", `${expanded ? "Return" : "Expand"} ${card.querySelector(".card-name").textContent} card`);
-        });
-      };
-      area.addEventListener("click", toggle);
-      area.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggle(); }
-      });
-    });
     prepareImageZoomTargets(grid);
   }
+  function expandedCardName(card) {
+    return card.querySelector(".card-name, .object-gallery-label")?.textContent.trim() || "Collection";
+  }
+  function setCardExpanded(card, expanded) {
+    document.querySelectorAll(".pattern-card.is-expanded, .object-gallery-card.is-expanded").forEach(openCard => {
+      if (openCard !== card) {
+        openCard.classList.remove("is-expanded");
+        openCard.querySelectorAll("[data-card-toggle]").forEach(target => {
+          target.setAttribute("aria-expanded", "false");
+          target.setAttribute("aria-label", `Expand ${expandedCardName(openCard)} card`);
+        });
+      }
+    });
+    card.classList.toggle("is-expanded", expanded);
+    document.body.classList.toggle("has-expanded-card", expanded);
+    card.querySelectorAll("[data-card-toggle]").forEach(target => {
+      target.setAttribute("aria-expanded", String(expanded));
+      target.setAttribute("aria-label", `${expanded ? "Return" : "Expand"} ${expandedCardName(card)} card`);
+    });
+  }
+  // Delegate card interactions so they keep working after the gallery is rebuilt.
+  document.addEventListener("click", event => {
+    const toggleArea = event.target.closest?.("[data-card-toggle]");
+    if (toggleArea) {
+      const card = toggleArea.closest(".pattern-card, .object-gallery-card");
+      if (card) {
+        event.preventDefault();
+        setCardExpanded(card, !card.classList.contains("is-expanded"));
+        return;
+      }
+    }
+    const objectCard = event.target.closest?.(".object-gallery-card");
+    if (!objectCard) return;
+    if (event.target.closest("button, a, input, select, textarea, img")) return;
+    setCardExpanded(objectCard, !objectCard.classList.contains("is-expanded"));
+  }, true);
+  document.addEventListener("keydown", event => {
+    const toggleArea = event.target.closest?.("[data-card-toggle]");
+    if (!toggleArea || (event.key !== "Enter" && event.key !== " ")) return;
+    const card = toggleArea.closest(".pattern-card, .object-gallery-card");
+    if (!card) return;
+    event.preventDefault();
+    setCardExpanded(card, !card.classList.contains("is-expanded"));
+  }, true);
+
   function familyName(name) {
     return name.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
   }
@@ -244,7 +273,7 @@
           return `<article class="object-gallery-card">
             <img src="${escapeHtml(objectImageUrl(item.image))}" alt="${escapeHtml(item.name)}" loading="lazy">
             <button type="button" class="piece-wishlist-button ${isObjectWishlisted(item.id) ? "active" : ""}" data-wish-object="${escapeHtml(item.id)}" aria-label="${isObjectWishlisted(item.id) ? "Remove from" : "Add to"} wish list" aria-pressed="${isObjectWishlisted(item.id)}">${isObjectWishlisted(item.id) ? "♥" : "♡"}</button>
-            <span class="object-gallery-label">${escapeHtml(item.name)}</span>
+            <span class="object-gallery-label card-expand-area" data-card-toggle role="button" tabindex="0" aria-expanded="false" aria-label="Expand ${escapeHtml(item.name)} card">${escapeHtml(item.name)}</span>
             ${(ownedPiece || isObjectWishlisted(item.id)) ? `<div class="piece-state-labels" aria-label="Piece status">${ownedPiece ? '<span class="piece-state-label">In collection</span>' : ''}${isObjectWishlisted(item.id) ? '<span class="piece-state-label wish-state">On wish list</span>' : ''}</div>` : ''}
             <div class="object-card-actions">
               <button type="button" class="object-collect-button ${ownedPiece ? "is-owned" : ""}" data-collect-object="${escapeHtml(item.id)}" aria-pressed="${Boolean(ownedPiece)}" aria-label="${ownedPiece ? "Edit collection entry for" : "Add to collection"}: ${escapeHtml(item.name)}">${ownedPiece ? "Edit collection entry" : "Add to collection"}</button>
@@ -349,15 +378,8 @@
   $('#clear-filters').addEventListener('click', () => { $('#search-input').value = ''; activeView = 'all'; activeTag = ''; updateTagFilters(); render(); });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
-      const expanded = document.querySelector('.pattern-card.is-expanded');
-      if (expanded) {
-        expanded.classList.remove('is-expanded');
-        document.body.classList.remove('has-expanded-pattern');
-        expanded.querySelectorAll('[data-card-toggle]').forEach(target => {
-          target.setAttribute('aria-expanded', 'false');
-          target.setAttribute('aria-label', `Expand ${expanded.querySelector('.card-name').textContent} card`);
-        });
-      }
+      const expanded = document.querySelector('.pattern-card.is-expanded, .object-gallery-card.is-expanded');
+      if (expanded) setCardExpanded(expanded, false);
     }
     if (event.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)) { event.preventDefault(); $('#search-input').focus(); }
   });
