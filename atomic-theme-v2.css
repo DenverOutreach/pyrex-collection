@@ -639,3 +639,71 @@ body.has-expanded-card::after {
     font-size:calc(25px * var(--accessible-text-scale, 1));
   }
 }
+
+/* Give the expanded views more readable text and remove the empty stretch. */
+.pattern-card.is-expanded .card-image { flex-basis:30vh; height:30vh; max-height:320px; }
+.pattern-card.is-expanded .card-body {
+  flex:0 0 auto;
+  padding:clamp(20px,5vw,42px) clamp(22px,5vw,44px) 14px;
+}
+.pattern-card.is-expanded .card-name {
+  font-size:calc(36px * var(--accessible-text-scale,1));
+  line-height:1.16;
+  margin-bottom:18px;
+}
+.pattern-card.is-expanded .card-piece-count {
+  font-size:calc(28px * var(--accessible-text-scale,1));
+  line-height:1.25;
+  margin-top:14px;
+}
+.pattern-card.is-expanded .pattern-date {
+  margin-top:8px;
+  padding:20px 0 0;
+  font-size:calc(34px * var(--accessible-text-scale,1));
+  line-height:1.2;
+}
+.pattern-card.is-expanded .card-actions { padding-top:18px; }
+.pattern-card.is-expanded .detail-button {
+  min-height:88px;
+  padding:18px 24px;
+  font-size:calc(28px * var(--accessible-text-scale,1));
+  line-height:1.2;
+}
+.object-gallery-card.is-expanded > img {
+  flex-basis:30vh;
+  height:30vh;
+  max-height:320px;
+}
+.object-gallery-card.is-expanded .object-gallery-label {
+  flex:0 0 auto;
+  padding:clamp(22px,5vw,44px);
+  font-size:calc(34px * var(--accessible-text-scale,1));
+  line-height:1.2;
+}
+.object-gallery-card.is-expanded .object-card-actions { gap:14px; padding-top:10px; }
+.object-gallery-card.is-expanded .object-card-actions button,
+.object-gallery-card.is-expanded .object-card-actions a {
+  min-height:72px;
+  padding:16px 22px;
+  font-size:calc(24px * var(--accessible-text-scale,1));
+  line-height:1.2;
+}
+@media(max-width:560px) {
+  .pattern-card.is-expanded .card-image { flex-basis:28vh; height:28vh; }
+  .pattern-card.is-expanded .card-name { font-size:calc(32px * var(--accessible-text-scale,1)); }
+  .pattern-card.is-expanded .card-piece-count { font-size:calc(26px * var(--accessible-text-scale,1)); }
+  .pattern-card.is-expanded .pattern-date { font-size:calc(31px * var(--accessible-text-scale,1)); }
+  .pattern-card.is-expanded .detail-button {
+    min-height:82px;
+    font-size:calc(25px * var(--accessible-text-scale,1));
+  }
+  .object-gallery-card.is-expanded > img { flex-basis:28vh; height:28vh; }
+  .object-gallery-card.is-expanded .object-gallery-label {
+    font-size:calc(30px * var(--accessible-text-scale,1));
+  }
+  .object-gallery-card.is-expanded .object-card-actions button,
+  .object-gallery-card.is-expanded .object-card-actions a {
+    min-height:68px;
+    font-size:calc(22px * var(--accessible-text-scale,1));
+  }
+}
